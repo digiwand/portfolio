@@ -32,3 +32,6 @@ npm-debug.log*
 !.vscode/settings.json
 !.vscode/tailwind.css-data.json
 .vercel
+
+# Claude Code (machine-local)
+.claude/settings.local.json
