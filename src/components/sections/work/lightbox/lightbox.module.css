@@ -1,21 +1,7 @@
 /*
   Project lightbox. Scoped to this gallery so theme type styles do not leak in.
-  Page blur is global because the scrim is portaled onto document.body.
+  The page blur behind the scrim lives in globals.css (.bg-page).
 */
-
-:global(.bg-page) {
-  transition:
-    background 3s,
-    background-image 3s,
-    filter 0.5s ease,
-    transform 0.5s ease;
-}
-
-:global(body.work-lightbox-open) :global(.bg-page) {
-  filter: blur(6px) saturate(0.9);
-  transform: scale(0.995);
-  overflow: hidden;
-}
 
 .lightbox {
   --display: var(--font-lb-display), ui-sans-serif, system-ui, sans-serif;
@@ -437,11 +423,6 @@
   }
 
   .close:hover {
-    transform: none;
-  }
-
-  :global(body.work-lightbox-open) :global(.bg-page) {
-    transition: none;
     transform: none;
   }
 }

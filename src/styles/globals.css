@@ -219,3 +219,21 @@
 .u-scrollbar::-webkit-scrollbar-thumb:active {
   background-color: var(--theme-scroll-thumb-hover);
 }
+
+/* Lightbox page blur; global because the scrim is portaled onto document.body. */
+.bg-page {
+  transition: background 3s, background-image 3s, filter 0.5s ease, transform 0.5s ease;
+}
+
+body.work-lightbox-open .bg-page {
+  filter: blur(6px) saturate(0.9);
+  transform: scale(0.995);
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.work-lightbox-open .bg-page {
+    transition: none;
+    transform: none;
+  }
+}
