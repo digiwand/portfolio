@@ -15,7 +15,9 @@ const scriptSrc = [
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src ${scriptSrc}`,
-  // React and Tailwind/motion emit inline style attributes, and _document/Tabs render <style> tags.
+  // 'unsafe-inline' kept: React/motion style attributes and the <style> tags in _document and Tabs need it.
+  // Tradeoff: injected CSS can't run script, so the risk is low; script-src stays strict.
+  // TODO: drop it by hashing the <style> tags and moving style attributes to classes or CSS variables.
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
