@@ -1,15 +1,16 @@
-import Layout from 'components/Layout';
+import Link from 'next/link';
+
+import SiteLayout from 'components/site/SiteLayout';
 
 function Custom404() {
   return (
-    <Layout>
-      <div className="min-h-screen min-w-full flex justify-center items-center flex-col">
-        <h1>Whoops. Page Not Found.</h1>
-        <h3 className="pt-32">
-          Try using the navigation to go to a new page.
-        </h3>
-      </div>
-    </Layout>
+    <SiteLayout title="Page not found · Ariella Vu" sectionBase="/">
+      <main className="not-found">
+        <h1 className="title-xl">This page wandered off.</h1>
+        <p className="muted">Even nomads get lost sometimes.</p>
+        <Link href="/" className="pill glass">Head back home →</Link>
+      </main>
+    </SiteLayout>
   );
 }
 

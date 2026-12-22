@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "./components.css";
 @import "./fonts.css";
+@import "./site.css";
 
 @source "../**/*.{js,ts,jsx,tsx}";
 
@@ -37,7 +37,7 @@
     font-size: 1px;
     transition: background 500ms;
     min-width: 320px;
-    background-color: var(--theme-ui-colors-background);
+    background-color: var(--theme-background);
   }
 
   body {
@@ -130,110 +130,5 @@
   textarea:-webkit-autofill:focus {
     -webkit-box-shadow: 0 0 0 1000px var(--theme-input-autofill) inset;
     box-shadow: 0 0 0 1000px var(--theme-input-autofill) inset;
-  }
-}
-
-@utility bg-page {
-  background: var(--theme-background-main-mobile);
-  background-attachment: fixed;
-  transition: background 3s, background-image 3s;
-}
-
-@media (min-width: 56em) and (orientation: landscape) {
-  .bg-page {
-    background: var(--theme-background-main);
-    background-attachment: fixed;
-  }
-}
-
-@utility text-body {
-  font-family: var(--font-body);
-  font-weight: 400;
-  letter-spacing: 0.8rem;
-  line-height: 1.5;
-  color: var(--theme-text);
-  font-size: 14rem;
-}
-
-@media (min-width: 40em) {
-  .text-body {
-    letter-spacing: 1.6rem;
-    font-size: 16rem;
-  }
-}
-
-@media (min-width: 56em) and (orientation: landscape) {
-  .text-body {
-    font-size: 18rem;
-  }
-}
-
-@utility text-heading {
-  font-family: var(--font-heading);
-  line-height: 1.125;
-  letter-spacing: 2.4rem;
-  display: inline-block;
-  color: var(--theme-home-hello);
-}
-
-@utility text-shadow-theme {
-  text-shadow: var(--theme-text-shadow);
-}
-
-@utility text-link {
-  color: var(--theme-link);
-  transition: color 0.3s;
-}
-
-.text-link:hover {
-  color: var(--theme-link-hover);
-}
-
-@utility u-glass {
-  box-shadow: 0 8rem 32rem 0 rgba(31, 38, 135, 0.37);
-  backdrop-filter: blur(4px) saturate(130%);
-  background: var(--theme-glass-bg);
-  border: var(--theme-glass-border);
-}
-
-@utility u-scrollbar {
-  overflow: auto;
-  scroll-behavior: smooth;
-}
-
-.u-scrollbar::-webkit-scrollbar-track {
-  border-radius: 3rem;
-  background-color: var(--theme-scroll-track);
-}
-
-.u-scrollbar::-webkit-scrollbar {
-  width: 6rem;
-}
-
-.u-scrollbar::-webkit-scrollbar-thumb {
-  background-color: var(--theme-scroll-thumb);
-  border-radius: 3rem;
-}
-
-.u-scrollbar::-webkit-scrollbar-thumb:hover,
-.u-scrollbar::-webkit-scrollbar-thumb:active {
-  background-color: var(--theme-scroll-thumb-hover);
-}
-
-/* Lightbox page blur; global because the scrim is portaled onto document.body. */
-.bg-page {
-  transition: background 3s, background-image 3s, filter 0.5s ease, transform 0.5s ease;
-}
-
-body.work-lightbox-open .bg-page {
-  filter: blur(6px) saturate(0.9);
-  transform: scale(0.995);
-  overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.work-lightbox-open .bg-page {
-    transition: none;
-    transform: none;
   }
 }
