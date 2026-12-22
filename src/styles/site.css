@@ -114,7 +114,8 @@
   cursor: pointer;
 }
 
-.pill-solid {
+.pill-solid,
+.site .pill-solid {
   border: 0;
   background: var(--theme-solid);
   color: var(--theme-on-solid);
@@ -197,6 +198,9 @@
   animation: site-rise 1.2s ease-out both;
 }
 
+.rise-2 { animation-delay: 0.15s; }
+.rise-3 { animation-delay: 0.3s; }
+
 /* -- Header -------------------------------------------------------------------------------------- */
 
 .site-header-wrap {
@@ -234,6 +238,14 @@
   border-width: 0 0 1px;
 }
 
+/* Attached: a denser, blurrier bar so content scrolling underneath stays out of the way. */
+.site-header-wrap[data-attached="true"] .site-header,
+.site-header-wrap[data-attached="true"] .menu-sheet {
+  background: var(--theme-header-bg);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
 .site-logo {
   display: flex;
   align-items: center;
@@ -259,6 +271,14 @@
 .site-nav-link {
   padding: 12px 4px;
   text-decoration: none;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+/* The attached bar is purple, so its links underline on hover instead of turning purple. */
+.site-header-wrap[data-attached="true"] .site-nav-link:hover {
+  color: var(--theme-text);
+  text-decoration-line: underline;
 }
 
 .resume-pill {
@@ -396,12 +416,14 @@
 .hero-cards {
   position: relative;
   flex: 0 0 540px;
-  height: 640px;
+  height: 720px;
+  animation: site-rise 1.2s ease-out 0.25s both;
 }
 
 .hero-card {
   position: absolute;
   width: 400px;
+  height: 220px;
   padding: 28px;
   border-radius: 24px;
   text-decoration: none;
@@ -409,19 +431,26 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 6px;
+  transition: translate 0.35s ease, scale 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-.hero-card-1 { left: 60px; top: 0; height: 250px; transform: rotate(3deg); }
-.hero-card-2 { left: 0; top: 200px; height: 250px; transform: rotate(-2deg); }
-.hero-card-3 { left: 120px; top: 400px; height: 200px; transform: rotate(1.5deg); }
+.hero-card-1 { left: 60px; top: 0; transform: rotate(3deg); }
+.hero-card-2 { left: 0; top: 245px; transform: rotate(-2deg); }
+.hero-card-3 { left: 120px; top: 490px; transform: rotate(1.5deg); }
+
+.site .hero-card:hover,
+.site .hero-card:focus-visible {
+  z-index: 2;
+  color: inherit;
+  translate: 0 -8px;
+  scale: 1.02;
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 16px 48px rgba(31, 38, 135, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
 
 .hero-card-name {
   font: 300 32px var(--font-heading);
   text-shadow: var(--theme-text-shadow);
-}
-
-.hero-card-3 .hero-card-name {
-  font-size: 28px;
 }
 
 .hero-card-blurb {
@@ -982,7 +1011,7 @@ textarea.field {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: entry 0% entry 160px;
     }
   }
 }
@@ -990,18 +1019,19 @@ textarea.field {
 @keyframes parallax-orb-1 { to { transform: translateY(-160px); } }
 @keyframes parallax-orb-2 { to { transform: translateY(120px); } }
 @keyframes parallax-intro { to { transform: translateY(-140px); opacity: 0.15; } }
-@keyframes parallax-card-1 { from { transform: rotate(3deg); } to { transform: translateY(-320px) rotate(7deg); } }
-@keyframes parallax-card-2 { from { transform: rotate(-2deg); } to { transform: translateY(-120px) rotate(-5deg); } }
-@keyframes parallax-card-3 { from { transform: rotate(1.5deg); } to { transform: translateY(-460px) rotate(0deg); } }
+@keyframes parallax-card-1 { from { transform: rotate(3deg); } to { transform: translateY(-260px) rotate(6deg); } }
+@keyframes parallax-card-2 { from { transform: rotate(-2deg); } to { transform: translateY(-190px) rotate(-4deg); } }
+@keyframes parallax-card-3 { from { transform: rotate(1.5deg); } to { transform: translateY(-120px) rotate(0deg); } }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(60px) scale(0.97); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .drift,
   .rise,
+  .hero-cards,
   .orbit-spin-1,
   .orbit-spin-2,
   .orbit-spin-3,
@@ -1018,7 +1048,8 @@ textarea.field {
   .theme-toggle-label,
   .site-header,
   .site-header-wrap,
-  .work-panel {
+  .work-panel,
+  .hero-card {
     transition: none;
   }
 }
