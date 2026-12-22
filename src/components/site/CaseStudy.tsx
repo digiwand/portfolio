@@ -148,7 +148,12 @@ function CaseStudy({ project }: Props) {
         )}
         {images.length > 1 && (
           <>
-            <button type="button" className="case-lightbox-arrow is-prev" onClick={() => step(-1)} aria-label="Previous screenshot">
+            <button
+              type="button"
+              className="case-lightbox-arrow is-prev"
+              onClick={() => step(-1)}
+              aria-label="Previous screenshot"
+            >
               ‹
             </button>
             <button type="button" className="case-lightbox-arrow is-next" onClick={() => step(1)} aria-label="Next screenshot">
