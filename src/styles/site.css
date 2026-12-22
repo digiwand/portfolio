@@ -21,9 +21,9 @@
   display: block;
   margin: 0;
   color: inherit;
-  letter-spacing: normal;
   font-family: var(--font-heading);
-  font-weight: 400;
+  font-weight: 300;
+  letter-spacing: -0.01em;
 }
 
 .site p {
@@ -189,13 +189,13 @@
 
 .eyebrow {
   margin: 0;
-  font: italic 400 18px var(--font-heading);
-  letter-spacing: 0.01em;
+  font: 500 13px var(--font-body);
+  letter-spacing: 0.06em;
   color: var(--theme-muted);
 }
 
 .title-xl {
-  font-size: 44px;
+  font-size: 40px;
   text-shadow: var(--theme-heading-shadow);
 }
 
@@ -532,8 +532,8 @@
 
 .hero-eyebrow {
   margin: 0 0 16px;
-  font: italic 400 20px var(--font-heading);
-  letter-spacing: 0.01em;
+  font: 500 15px var(--font-body);
+  letter-spacing: 0.06em;
   color: var(--theme-muted);
 }
 
@@ -597,7 +597,7 @@
 }
 
 .hero-card-name {
-  font: 400 30px var(--font-heading);
+  font: 300 30px var(--font-heading);
   text-shadow: var(--theme-heading-shadow);
 }
 
@@ -864,8 +864,8 @@
 .field-label {
   display: block;
   margin: 0 0 8px;
-  font: italic 400 17px var(--font-heading);
-  letter-spacing: 0.01em;
+  font: 500 13px var(--font-body);
+  letter-spacing: 0.06em;
   color: var(--theme-muted);
 }
 
