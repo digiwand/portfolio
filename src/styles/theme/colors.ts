@@ -86,6 +86,20 @@ const light = {
   background: `rgb(${RGB.bananaMania})`,
   text: 'floralwhite',
 
+  // -- Layered glass redesign --------------------------------------------------------------------
+
+  muted: `rgba(${RGB.floralWhite}, 0.86)`,
+  glass: 'linear-gradient(70deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.32))',
+  glassLine: 'rgba(255, 255, 255, 0.32)',
+  glassShadow: `0 8px 32px rgba(${RGB.picoteeBlue}, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35)`,
+  orb1: `rgba(${RGB.mauve}, 0.55)`,
+  orb2: `rgba(${RGB.orangeYellowCrayola}, 0.45)`,
+  solid: `rgb(${RGB.floralWhite})`,
+  onSolid: `rgb(${RGB.darkSlateBlue})`,
+  iris: `linear-gradient(100deg, rgb(${RGB.floralWhite}) 10%, rgb(${RGB.paleOrchid}) 40%,`
+    + ` rgb(${RGB.bananaMania}) 65%, rgb(${RGB.celeste}) 90%)`,
+  fieldBg: 'rgba(255, 255, 255, 0.14)',
+
   // -- General -----------------------------------------------------------------------------------
 
   backgroundMain: `linear-gradient(127deg, rgba(${RGB.royalPurple}, 0.9), rgba(${RGB.royalPurple}, 0.2) 70.71%),`
@@ -112,7 +126,7 @@ const light = {
   textGradient: `linear-gradient(45deg, rgba(${RGB.mauve}, 0.8),`
     + ` rgba(${RGB.bananaMania}, 0.8), rgba(${RGB.middleBlue}, 0.9))`,
   textGradientBackup: `rgb(${RGB.royalPurple})`,
-  textShadow: `0.07em 0.08em 0.05em rgba(${RGB.purpleMountainMajesty}, 0.75)`,
+  textShadow: `0.07em 0.08em 0.05em rgba(${RGB.royalPurple}, 0.55)`,
 
   ...SVG.DEFAULT,
 
@@ -178,6 +192,19 @@ const dark: Partial<ColorMode> = {
   // -- Defaults -----------------------------------------------------------------------------------
 
   background: `rgb(${RGB.xiketic})`,
+  text: `rgb(${RGB.cultured})`,
+
+  // -- Layered glass redesign --------------------------------------------------------------------
+
+  muted: `rgba(${RGB.cultured}, 0.78)`,
+  glass: `linear-gradient(70deg, rgba(${RGB.davysGrey}, 0.18), rgba(${RGB.davysGrey}, 0.38))`,
+  glassLine: 'rgba(160, 160, 180, 0.22)',
+  orb1: `rgba(${RGB.middleBlue}, 0.22)`,
+  orb2: `rgba(${RGB.fandango}, 0.28)`,
+  solid: `rgb(${RGB.cultured})`,
+  onSolid: `rgb(${RGB.darkPurple})`,
+  iris: `linear-gradient(100deg, rgb(${RGB.cultured}) 10%, rgb(${RGB.orchid}) 40%,`
+    + ` rgb(${RGB.orangeSunset}) 65%, rgb(${RGB.celeste}) 90%)`,
 
   // -- General -------------------------------------------------------------------------------
 
@@ -197,7 +224,7 @@ const dark: Partial<ColorMode> = {
   glassBorder: '1rem solid rgba(120, 120, 120, 0.18)',
 
   link: `rgb(${RGB.orchid})`,
-  linkHover: `rgb(${RGB.paleOrchid})`,
+  linkHover: `rgb(${RGB.celeste})`,
 
   scrollTrack: 'rgba(120, 120, 120, 0.1)',
   scrollThumb: 'rgba(250, 250, 250, 0.6)',

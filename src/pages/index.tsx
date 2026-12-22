@@ -1,39 +1,19 @@
-import { useMemo, useRef } from 'react';
+import About from 'components/site/About';
+import ContactForm from 'components/site/ContactForm';
+import Hero from 'components/site/Hero';
+import SelectedWork from 'components/site/SelectedWork';
+import SiteLayout from 'components/site/SiteLayout';
 
-import Layout from 'components/Layout';
-import HomeSection from 'components/sections/home/Home';
-import AboutSection from 'components/sections/about/About';
-import TechSection from 'components/sections/tech/Tech';
-import WorkSection from 'components/sections/work/Work';
-import ContactSection from 'components/sections/contact/Contact';
-
-/**
- * If the order of the sections change, be sure to update the order in
- * {@link src/constants/section.ts}
- */
 function Home() {
-  const homeSectionRef = useRef<HTMLDivElement>(null);
-  const aboutSectionRef = useRef<HTMLDivElement>(null);
-  const techSectionRef = useRef<HTMLDivElement>(null);
-  const workSectionRef = useRef<HTMLDivElement>(null);
-  const contactSectionRef = useRef<HTMLDivElement>(null);
-
-  const sectionTrackingPixelRefs = useMemo(() => [
-    homeSectionRef,
-    aboutSectionRef,
-    techSectionRef,
-    workSectionRef,
-    contactSectionRef,
-  ], []);
-
   return (
-    <Layout sectionTrackingPixelRefs={sectionTrackingPixelRefs}>
-      <HomeSection ref={homeSectionRef} />
-      <AboutSection ref={aboutSectionRef} />
-      <TechSection ref={techSectionRef} />
-      <WorkSection ref={workSectionRef} />
-      <ContactSection ref={contactSectionRef} />
-    </Layout>
+    <SiteLayout>
+      <Hero />
+      <main className="site-main">
+        <SelectedWork />
+        <About />
+        <ContactForm />
+      </main>
+    </SiteLayout>
   );
 }
 
