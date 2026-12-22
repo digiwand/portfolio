@@ -174,10 +174,12 @@
   transition: inset 0.6s ease;
 }
 
-.glow-ring:hover,
-.glow-ring:focus-visible {
+.site .glow-ring:hover,
+.site .glow-ring:focus-visible {
   --ring-accent: #9bf3fb;
   --ring-glow: 0.5;
+  /* Opacity below 1 would trap the glow above the button's fill. */
+  opacity: 1;
 }
 
 .glow-ring:hover::before,
