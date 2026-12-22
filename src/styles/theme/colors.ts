@@ -104,7 +104,7 @@ const light = {
   headerInk: `rgb(${RGB.floralWhite})`,
   navInk: `rgb(${RGB.floralWhite})`,
   navOnInk: `rgb(${RGB.darkSlateBlue})`,
-  cardInk: `rgb(${RGB.darkSlateBlue})`,
+  cardInk: '#5B4BA6',
 
   // -- General -----------------------------------------------------------------------------------
 
