@@ -126,6 +126,65 @@
   opacity: 0.92;
 }
 
+/*
+  Glowing gradient ring for the main call to action.
+  Default: three purples turning slowly with a faint glow. Hover: aqua joins the ring and the glow lifts.
+  The turn speed never changes, so the ring doesn't jump; only colors and glow transition.
+*/
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --ring-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8f70d3;
+}
+
+@property --ring-glow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.22;
+}
+
+@keyframes ring-turn {
+  to { --ring-angle: 360deg; }
+}
+
+.site .glow-ring {
+  --ring: conic-gradient(from var(--ring-angle), #6752aa, #8f70d3, #f9c6fa, var(--ring-accent), #6752aa);
+  position: relative;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--theme-solid), var(--theme-solid)) padding-box, var(--ring) border-box;
+  animation: ring-turn 12s linear infinite;
+  transition: --ring-accent 0.6s ease, --ring-glow 0.6s ease;
+}
+
+.glow-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ring);
+  filter: blur(8px);
+  opacity: var(--ring-glow);
+  transition: inset 0.6s ease;
+}
+
+.glow-ring:hover,
+.glow-ring:focus-visible {
+  --ring-accent: #9bf3fb;
+  --ring-glow: 0.5;
+}
+
+.glow-ring:hover::before,
+.glow-ring:focus-visible::before {
+  inset: -3px;
+}
+
 .eyebrow {
   margin: 0;
   font: 300 15px var(--font-barlow);
@@ -499,6 +558,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  isolation: isolate;
 }
 
 .hero-cards {
@@ -545,15 +605,28 @@
 
 .hero-card-blurb {
   font-size: 15px;
-  color: var(--theme-card-ink);
+  color: var(--theme-muted);
 }
 
-.hero-card .eyebrow {
+.hero-card .eyebrow,
+.hero-card-blurb,
+.work-panel .eyebrow,
+.work-panel p,
+.work-panel-more {
   transition: color 0.35s ease;
 }
 
+/* On hover a card turns more solid, so its small text switches to violet to stay readable. */
 .hero-card:hover .eyebrow,
-.hero-card:focus-visible .eyebrow {
+.hero-card:focus-visible .eyebrow,
+.hero-card:hover .hero-card-blurb,
+.hero-card:focus-visible .hero-card-blurb,
+.work-panel:hover .eyebrow,
+.work-panel:focus-visible .eyebrow,
+.work-panel:hover p,
+.work-panel:focus-visible p,
+.site .work-panel:hover .work-panel-more,
+.site .work-panel:focus-visible .work-panel-more {
   color: var(--theme-card-ink);
 }
 
@@ -588,15 +661,18 @@
   flex-direction: column;
   gap: 10px;
   text-decoration: none;
-  transition: transform 0.3s ease;
+  transition: translate 0.35s ease, scale 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease,
+    background 0.35s ease;
 }
 
-.work-panel:hover {
-  transform: translateY(-3px);
-}
-
-.site .work-panel:hover {
+.site .work-panel:hover,
+.site .work-panel:focus-visible {
   color: inherit;
+  translate: 0 -6px;
+  scale: 1.01;
+  background: var(--theme-glass-hover);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 16px 48px rgba(31, 38, 135, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .work-panel h3 {
@@ -615,10 +691,6 @@
   padding-top: 8px;
   font-size: 14px;
   color: var(--theme-muted);
-}
-
-.work-panel:hover .work-panel-more {
-  color: var(--theme-link-hover);
 }
 
 /* -- About --------------------------------------------------------------------------------------- */
@@ -1135,6 +1207,7 @@ textarea.field {
   .drift,
   .rise,
   .hero-cards,
+  .glow-ring,
   .orbit-spin-1,
   .orbit-spin-2,
   .orbit-spin-3,
@@ -1154,6 +1227,7 @@ textarea.field {
   .work-panel,
   .hero-card,
   .hero-card .eyebrow,
+  .glow-ring,
   .site-nav-underline,
   .nav-outline {
     transition: none;
