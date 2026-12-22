@@ -1049,38 +1049,113 @@ textarea.field {
   margin: 0;
 }
 
-.case-figure {
-  flex: 1 1 520px;
-  min-width: 0;
-  margin: 0;
-  padding: 14px;
-  border-radius: 24px;
+.case-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 280px));
+  gap: 20px;
+  margin: 0 0 72px;
+  padding: 0;
+  list-style: none;
 }
 
-.case-figure-wide {
-  flex-basis: 100%;
-}
-
-.case-figure img {
+.case-thumb {
   display: block;
   width: 100%;
-  border-radius: 14px;
+  padding: 8px;
+  border-radius: 18px;
+  color: var(--theme-muted);
+  text-align: left;
+  cursor: zoom-in;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.case-thumb:hover,
+.case-thumb:focus-visible {
+  background: var(--theme-glass-hover);
+  color: var(--theme-card-ink);
+  transform: translateY(-2px);
+}
+
+.case-thumb img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top left;
 }
 
-.case-figure figcaption {
-  padding: 12px 6px 2px;
-  font-size: 14px;
-  color: var(--theme-muted);
+.case-thumb-caption {
+  display: block;
+  padding: 8px 4px 2px;
+  font-size: 13px;
 }
 
-.case-figures {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.case-lightbox {
+  max-width: min(1200px, 92vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.case-lightbox::backdrop {
+  background: rgba(20, 12, 40, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.case-lightbox figure {
+  margin: 0;
+  padding: 12px;
+  border-radius: 22px;
+}
+
+.case-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 90px);
+  margin: 0 auto;
+  border-radius: 14px;
+}
+
+.case-lightbox figcaption {
   display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-bottom: 72px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 6px 2px;
+  font-size: 14px;
+}
+
+.case-lightbox figcaption > span:first-child {
+  flex: 1;
+}
+
+.case-lightbox-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.case-lightbox button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.case-lightbox button:hover,
+.case-lightbox button:focus-visible {
+  background: var(--theme-glass-hover);
 }
 
 .case-section {
