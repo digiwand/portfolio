@@ -4,6 +4,32 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import TECH from 'constants/tech';
 import { getNextProject, type WorkProject } from 'constants/work';
 
+function ArrowButton({ direction, onClick }: { direction: 'prev' | 'next'; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      className={`case-lightbox-arrow is-${direction}`}
+      onClick={onClick}
+      aria-label={direction === 'prev' ? 'Previous screenshot' : 'Next screenshot'}
+    >
+      <span className="case-lightbox-aura" aria-hidden="true" />
+      <span className="case-lightbox-chev">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d={direction === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+        </svg>
+      </span>
+    </button>
+  );
+}
+
 interface Props {
   project: WorkProject;
 }
@@ -148,20 +174,15 @@ function CaseStudy({ project }: Props) {
         )}
         {images.length > 1 && (
           <>
-            <button
-              type="button"
-              className="case-lightbox-arrow is-prev"
-              onClick={() => step(-1)}
-              aria-label="Previous screenshot"
-            >
-              ‹
-            </button>
-            <button type="button" className="case-lightbox-arrow is-next" onClick={() => step(1)} aria-label="Next screenshot">
-              ›
-            </button>
+            <ArrowButton direction="prev" onClick={() => step(-1)} />
+            <ArrowButton direction="next" onClick={() => step(1)} />
           </>
         )}
-        <button type="button" className="case-lightbox-close" onClick={close} aria-label="Close">×</button>
+        <button type="button" className="case-lightbox-close" onClick={close} aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </dialog>
 
       <nav aria-label="Projects" className="case-pager reveal">

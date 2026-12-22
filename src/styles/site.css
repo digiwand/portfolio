@@ -1216,7 +1216,7 @@ textarea.field {
 }
 
 .case-lightbox-dots button.is-current {
-  background: radial-gradient(circle, #f9c6fa 0 3.5px, rgba(249, 198, 250, 0.35) 4.5px, transparent 8px);
+  background: radial-gradient(circle, #9bf3fb 0 3.5px, rgba(155, 243, 251, 0.35) 4.5px, transparent 8px);
 }
 
 .case-lightbox-count {
@@ -1229,48 +1229,125 @@ textarea.field {
   color: var(--theme-header-ink);
 }
 
-.case-lightbox-arrow,
-.case-lightbox-close {
-  position: fixed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  color: inherit;
-  background: transparent;
-  transition: background 0.3s ease, opacity 0.3s ease;
+.case-lightbox {
+  --aura: 181, 168, 255;
+  --aura2: 120, 224, 255;
 }
 
 .case-lightbox-arrow {
-  top: 50%;
-  width: 56px;
-  height: 96px;
-  translate: 0 -50%;
-  border-radius: 16px;
-  font: 200 64px/1 var(--font-body);
-  opacity: 0.85;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  width: clamp(80px, 15vw, 210px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 250, 240, 0.7);
 }
 
-.case-lightbox-arrow.is-prev { left: 24px; }
-.case-lightbox-arrow.is-next { right: 24px; }
+.case-lightbox-arrow.is-prev {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: clamp(16px, 3vw, 44px);
+}
+
+.case-lightbox-arrow.is-next {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: clamp(16px, 3vw, 44px);
+}
+
+.case-lightbox-aura {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.is-prev .case-lightbox-aura {
+  background:
+    radial-gradient(130% 75% at 0% 50%, rgba(var(--aura), 0.42), transparent 55%),
+    radial-gradient(85% 95% at 0% 50%, rgba(var(--aura2), 0.2), transparent 60%);
+}
+
+.is-next .case-lightbox-aura {
+  background:
+    radial-gradient(130% 75% at 100% 50%, rgba(var(--aura), 0.42), transparent 55%),
+    radial-gradient(85% 95% at 100% 50%, rgba(var(--aura2), 0.2), transparent 60%);
+}
+
+.case-lightbox-arrow:hover .case-lightbox-aura,
+.case-lightbox-arrow:focus-visible .case-lightbox-aura {
+  opacity: 1;
+}
+
+.case-lightbox-chev {
+  position: relative;
+  z-index: 1;
+  transition: color 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.case-lightbox-chev svg {
+  display: block;
+  width: clamp(28px, 3.4vw, 44px);
+  height: auto;
+}
+
+.case-lightbox-arrow:hover .case-lightbox-chev,
+.case-lightbox-arrow:focus-visible .case-lightbox-chev {
+  color: var(--theme-header-ink);
+  filter: drop-shadow(0 0 10px rgba(var(--aura), 0.7));
+}
+
+.is-prev:hover .case-lightbox-chev { transform: translateX(-4px); }
+.is-next:hover .case-lightbox-chev { transform: translateX(4px); }
+
+.case-lightbox-arrow:focus-visible {
+  outline: none;
+}
+
+.case-lightbox-arrow:focus-visible .case-lightbox-chev {
+  outline: 2px solid rgb(var(--aura));
+  outline-offset: 8px;
+  border-radius: 4px;
+}
 
 .case-lightbox-close {
-  top: 24px;
-  right: 24px;
-  width: 48px;
-  height: 48px;
-  border: 1.5px solid #f9c6fa;
+  position: fixed;
+  top: clamp(16px, 3vh, 28px);
+  right: clamp(16px, 3vw, 30px);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 50%;
-  background: rgba(71, 60, 139, 0.25);
-  font-size: 22px;
+  outline: 2px solid rgb(var(--aura));
+  outline-offset: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--theme-header-ink);
+  transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
 }
 
-.case-lightbox-arrow:hover,
-.case-lightbox-arrow:focus-visible,
-.case-lightbox-close:hover,
+.case-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: rotate(90deg);
+}
+
 .case-lightbox-close:focus-visible {
-  opacity: 1;
-  background: rgba(255, 250, 240, 0.14);
+  outline-color: rgb(var(--aura2));
+}
+
+.case-lightbox-close svg {
+  width: 17px;
+  height: 17px;
 }
 
 .case-section {
@@ -1652,10 +1729,13 @@ textarea.field {
 
   .case-lightbox-arrow {
     top: auto;
-    bottom: 16px;
-    translate: none;
-    height: 56px;
-    font-size: 44px;
+    bottom: 12px;
+    width: 72px;
+    height: 64px;
+  }
+
+  .case-lightbox-aura {
+    display: none;
   }
 
   .case-thumbs {

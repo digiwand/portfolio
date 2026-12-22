@@ -105,7 +105,7 @@ const light = {
   navInk: `rgb(${RGB.floralWhite})`,
   navOnInk: `rgb(${RGB.darkSlateBlue})`,
   cardInk: '#5B4BA6',
-  lightboxVeil: 'rgba(71, 60, 139, 0.55)',
+  lightboxVeil: 'linear-gradient(160deg, rgba(71, 60, 139, 0.62), rgba(140, 90, 150, 0.5) 55%, rgba(230, 150, 110, 0.45))',
 
   // -- General -----------------------------------------------------------------------------------
 
