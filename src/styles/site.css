@@ -231,23 +231,28 @@
   height: 64px;
   margin: 0 auto;
   padding: 0 12px 0 28px;
+  border: 1px solid transparent;
   border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: border-radius 0.35s ease, max-width 0.35s ease;
+  color: var(--theme-nav-ink);
+  transition: border-radius 0.35s ease, max-width 0.35s ease, background 0.35s ease, border-color 0.35s ease,
+    color 0.35s ease;
 }
 
+/* Attached: a purple glass bar with light text, dense enough that content scrolling underneath stays out of the way. */
 .site-header-wrap[data-attached="true"] .site-header {
   max-width: 100%;
   border-radius: 0;
   border-width: 0 0 1px;
 }
 
-/* Attached: a denser, blurrier bar so content scrolling underneath stays out of the way. */
 .site-header-wrap[data-attached="true"] .site-header,
-.site-header-wrap[data-attached="true"] .menu-sheet {
+.menu-sheet {
   background: var(--theme-header-bg);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--theme-header-ink);
   backdrop-filter: blur(24px) saturate(150%);
   -webkit-backdrop-filter: blur(24px) saturate(150%);
 }
@@ -255,7 +260,12 @@
 .site-logo {
   display: flex;
   align-items: center;
+  color: var(--theme-text);
   text-decoration: none;
+}
+
+.site-header-wrap[data-attached="true"] .site-logo {
+  color: inherit;
 }
 
 .site-logo svg {
@@ -268,23 +278,76 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
   font: 300 17px var(--font-barlow);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.site-nav-link {
-  padding: 12px 4px;
-  text-decoration: none;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 1px;
+.site-nav-links {
+  position: relative;
+  display: flex;
+  gap: 12px;
 }
 
-/* The attached bar is purple, so its links underline on hover instead of turning purple. */
-.site-header-wrap[data-attached="true"] .site-nav-link:hover {
+.site-nav-link {
+  padding: 12px 6px;
+  text-decoration: none;
+  font-weight: 300;
+}
+
+.site-nav-link[aria-current] {
+  font-weight: 400;
+}
+
+.site .site-nav-link:hover,
+.site .site-logo:hover {
+  color: inherit;
+}
+
+.site .site-logo:hover {
   color: var(--theme-text);
-  text-decoration-line: underline;
+}
+
+.site-header-wrap[data-attached="true"] .site-logo:hover {
+  color: inherit;
+}
+
+/* One line marks the section in view and glides to whichever link is hovered or focused. */
+.site-nav-underline {
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.site-nav-underline[data-visible="true"] {
+  opacity: 1;
+}
+
+.nav-outline {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  transition: background 0.25s ease, color 0.25s ease, width 0.35s ease;
+}
+
+.site .nav-outline:hover,
+.site .nav-outline:focus-visible {
+  background: var(--theme-nav-ink);
+  color: var(--theme-nav-on-ink);
+}
+
+.site .site-header-wrap[data-attached="true"] .nav-outline:hover,
+.site .site-header-wrap[data-attached="true"] .nav-outline:focus-visible {
+  background: var(--theme-header-ink);
+  color: var(--theme-on-solid);
 }
 
 .resume-pill {
@@ -299,14 +362,12 @@
   height: 44px;
   padding: 0 0 0 12px;
   border-radius: 999px;
-  color: var(--theme-text);
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 10px;
   overflow: hidden;
   white-space: nowrap;
-  transition: width 0.35s ease, background 0.35s;
 }
 
 .theme-toggle svg {
@@ -342,7 +403,6 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: var(--theme-text);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -352,6 +412,7 @@
   padding: 8px;
   display: flex;
   flex-direction: column;
+  border-style: solid;
   border-width: 0 0 1px;
   font: 300 22px var(--font-barlow);
   letter-spacing: 0.16em;
@@ -415,7 +476,7 @@
 .hero-cards {
   position: relative;
   flex: 0 0 540px;
-  height: 560px;
+  height: 640px;
   animation: site-rise 1.2s ease-out 0.25s both;
 }
 
@@ -434,9 +495,9 @@
 }
 
 /* Cards overlap a little; upper cards sit on top so the overlap only covers the empty top of the card below. */
-.hero-card-1 { left: 60px; top: 0; z-index: 3; transform: rotate(3deg); }
-.hero-card-2 { left: 0; top: 165px; z-index: 2; transform: rotate(-2deg); }
-.hero-card-3 { left: 120px; top: 330px; z-index: 1; transform: rotate(1.5deg); }
+.hero-card-1 { left: 60px; top: 0; z-index: 3; transform: rotate(2deg); }
+.hero-card-2 { left: 0; top: 210px; z-index: 2; transform: rotate(-1.5deg); }
+.hero-card-3 { left: 120px; top: 420px; z-index: 1; transform: rotate(1deg); }
 
 .site .hero-card:hover,
 .site .hero-card:focus-visible {
@@ -456,7 +517,16 @@
 
 .hero-card-blurb {
   font-size: 15px;
-  color: var(--theme-muted);
+  color: var(--theme-card-ink);
+}
+
+.hero-card .eyebrow {
+  transition: color 0.35s ease;
+}
+
+.hero-card:hover .eyebrow,
+.hero-card:focus-visible .eyebrow {
+  color: var(--theme-card-ink);
 }
 
 /* -- Main sections ------------------------------------------------------------------------------- */
@@ -1024,9 +1094,9 @@ textarea.field {
 @keyframes parallax-orb-1 { to { transform: translateY(-160px); } }
 @keyframes parallax-orb-2 { to { transform: translateY(120px); } }
 @keyframes parallax-intro { to { transform: translateY(-140px); opacity: 0.15; } }
-@keyframes parallax-card-1 { from { transform: rotate(3deg); } to { transform: translateY(-200px) rotate(5deg); } }
-@keyframes parallax-card-2 { from { transform: rotate(-2deg); } to { transform: translateY(-175px) rotate(-3deg); } }
-@keyframes parallax-card-3 { from { transform: rotate(1.5deg); } to { transform: translateY(-150px) rotate(0deg); } }
+@keyframes parallax-card-1 { from { transform: rotate(2deg); } to { transform: translateY(-200px) rotate(4deg); } }
+@keyframes parallax-card-2 { from { transform: rotate(-1.5deg); } to { transform: translateY(-175px) rotate(-2.5deg); } }
+@keyframes parallax-card-3 { from { transform: rotate(1deg); } to { transform: translateY(-150px) rotate(0deg); } }
 
 @keyframes reveal {
   from { opacity: 0; transform: translateY(32px); }
@@ -1054,7 +1124,10 @@ textarea.field {
   .site-header,
   .site-header-wrap,
   .work-panel,
-  .hero-card {
+  .hero-card,
+  .hero-card .eyebrow,
+  .site-nav-underline,
+  .nav-outline {
     transition: none;
   }
 }
@@ -1068,12 +1141,28 @@ textarea.field {
     padding: 0;
   }
 
-  .site-header {
+  .site-header,
+  .site-header-wrap[data-attached="true"] .site-header {
     max-width: 100%;
     height: 60px;
     padding: 0 12px 0 20px;
     border-radius: 0;
     border-width: 0 0 1px;
+    background: var(--theme-header-bg);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--theme-header-ink);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+  }
+
+  .site-logo {
+    color: inherit;
+  }
+
+  .site .nav-outline:hover,
+  .site .nav-outline:focus-visible {
+    background: var(--theme-header-ink);
+    color: var(--theme-on-solid);
   }
 
   .hero {
@@ -1112,7 +1201,7 @@ textarea.field {
 /* -- Phone (under 640px) ------------------------------------------------------------------------- */
 
 @media (max-width: 639px) {
-  .site-nav-link,
+  .site-nav-links,
   .resume-label,
   .theme-toggle-label {
     display: none;

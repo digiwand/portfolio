@@ -18,6 +18,8 @@ interface Props {
   path?: string;
   /** Prefix for header section links: '' on the home page, '/' elsewhere. */
   sectionBase?: string;
+  /** Navbar link to mark on pages without the home page sections. */
+  activeSection?: 'work' | 'about' | 'contact';
 }
 
 function SiteLayout({
@@ -26,6 +28,7 @@ function SiteLayout({
   description = DEFAULT_DESCRIPTION,
   path = '',
   sectionBase = '',
+  activeSection,
 }: Props) {
   const { colors } = useTheme();
   const url = `${SITE_URL}${path}`;
@@ -54,7 +57,7 @@ function SiteLayout({
       <div className="site-orb site-orb-1 parallax parallax-orb-1" aria-hidden="true"><div className="drift" /></div>
       <div className="site-orb site-orb-2 parallax parallax-orb-2" aria-hidden="true"><div className="drift" /></div>
 
-      <Header sectionBase={sectionBase} />
+      <Header sectionBase={sectionBase} staticActiveId={activeSection} />
       {children}
       <SiteFooter />
     </div>
