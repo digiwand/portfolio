@@ -23,7 +23,7 @@
   color: inherit;
   letter-spacing: normal;
   font-family: var(--font-heading);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .site p {
@@ -189,15 +189,14 @@
 
 .eyebrow {
   margin: 0;
-  font: 300 15px var(--font-barlow);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font: italic 400 18px var(--font-heading);
+  letter-spacing: 0.01em;
   color: var(--theme-muted);
 }
 
 .title-xl {
-  font-size: 52px;
-  text-shadow: var(--theme-text-shadow);
+  font-size: 44px;
+  text-shadow: var(--theme-heading-shadow);
 }
 
 .muted {
@@ -364,9 +363,8 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  font: 300 17px var(--font-barlow);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 500 15px var(--font-body);
+  letter-spacing: 0.02em;
 }
 
 .site-nav-links {
@@ -503,9 +501,8 @@
   flex-direction: column;
   border-style: solid;
   border-width: 0 0 1px;
-  font: 300 22px var(--font-barlow);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 500 19px var(--font-body);
+  letter-spacing: 0.02em;
 }
 
 .menu-sheet a {
@@ -535,17 +532,16 @@
 
 .hero-eyebrow {
   margin: 0 0 16px;
-  font: 300 18px var(--font-barlow);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
+  font: italic 400 20px var(--font-heading);
+  letter-spacing: 0.01em;
   color: var(--theme-muted);
 }
 
 .site .hero-title {
-  font-size: 72px;
-  line-height: 1.03;
+  font-size: 60px;
+  line-height: 1.05;
   letter-spacing: -0.01em;
-  text-shadow: var(--theme-text-shadow);
+  text-shadow: var(--theme-heading-shadow);
 }
 
 .hero-lede {
@@ -596,13 +592,13 @@
   translate: 0 -8px;
   background: var(--theme-glass-hover);
   scale: 1.02;
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: var(--theme-glass-hover-line);
   box-shadow: 0 16px 48px rgba(31, 38, 135, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .hero-card-name {
-  font: 300 32px var(--font-heading);
-  text-shadow: var(--theme-text-shadow);
+  font: 400 30px var(--font-heading);
+  text-shadow: var(--theme-heading-shadow);
 }
 
 .hero-card-blurb {
@@ -618,7 +614,7 @@
   transition: color 0.35s ease;
 }
 
-/* On hover a card turns more solid, so its small text switches to violet to stay readable. */
+/* On hover a card warms to a faint peach and pink; its small text brightens to full cream. */
 .hero-card:hover .eyebrow,
 .hero-card:focus-visible .eyebrow,
 .hero-card:hover .hero-card-blurb,
@@ -629,7 +625,7 @@
 .work-panel:focus-visible p,
 .site .work-panel:hover .work-panel-more,
 .site .work-panel:focus-visible .work-panel-more {
-  color: var(--theme-card-ink);
+  color: var(--theme-text);
 }
 
 /* -- Main sections ------------------------------------------------------------------------------- */
@@ -673,13 +669,13 @@
   translate: 0 -6px;
   scale: 1.01;
   background: var(--theme-glass-hover);
-  border-color: rgba(255, 255, 255, 0.6);
+  border-color: var(--theme-glass-hover-line);
   box-shadow: 0 16px 48px rgba(31, 38, 135, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .work-panel h3 {
-  font-size: 30px;
-  text-shadow: var(--theme-text-shadow);
+  font-size: 28px;
+  text-shadow: var(--theme-heading-shadow);
 }
 
 .work-panel p {
@@ -711,9 +707,9 @@
 
 .about-copy h2 {
   margin: 12px 0 24px;
-  font-size: 44px;
+  font-size: 38px;
   line-height: 1.15;
-  text-shadow: var(--theme-text-shadow);
+  text-shadow: var(--theme-heading-shadow);
 }
 
 .about-copy p:not(.eyebrow) {
@@ -838,9 +834,8 @@
   border-radius: 999px;
   color: var(--theme-text);
   cursor: pointer;
-  font: 300 18px var(--font-barlow);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 15px var(--font-body);
+  letter-spacing: 0.02em;
 }
 
 .topic-button[aria-pressed="true"] {
@@ -869,9 +864,8 @@
 .field-label {
   display: block;
   margin: 0 0 8px;
-  font: 300 15px var(--font-barlow);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font: italic 400 17px var(--font-heading);
+  letter-spacing: 0.01em;
   color: var(--theme-muted);
 }
 
@@ -976,8 +970,8 @@ textarea.field {
 }
 
 .site-footer nav {
-  font: 300 17px var(--font-barlow);
-  letter-spacing: 0.06em;
+  font: 500 15px var(--font-body);
+  letter-spacing: 0.02em;
 }
 
 /* -- Case study ---------------------------------------------------------------------------------- */
@@ -1005,9 +999,9 @@ textarea.field {
 
 .site .case-title {
   margin-top: 12px;
-  font-size: 88px;
+  font-size: 64px;
   line-height: 1;
-  text-shadow: var(--theme-text-shadow);
+  text-shadow: var(--theme-heading-shadow);
 }
 
 .case-lede {
@@ -1067,7 +1061,8 @@ textarea.field {
 .case-thumb:hover,
 .case-thumb:focus-visible {
   background: var(--theme-glass-hover);
-  color: var(--theme-card-ink);
+  border-color: var(--theme-glass-hover-line);
+  color: var(--theme-text);
   transform: translateY(-2px);
 }
 
@@ -1165,8 +1160,8 @@ textarea.field {
 
 .case-section h2 {
   flex: 0 0 280px;
-  font-size: 40px;
-  text-shadow: var(--theme-text-shadow);
+  font-size: 36px;
+  text-shadow: var(--theme-heading-shadow);
 }
 
 .case-section > :not(h2) {
@@ -1188,9 +1183,8 @@ textarea.field {
 }
 
 .case-tools {
-  font: 300 24px/1.5 var(--font-barlow);
-  letter-spacing: 0.04em;
-  text-shadow: var(--theme-text-shadow);
+  font-size: 18px;
+  line-height: 1.8;
 }
 
 .case-tools > li:not(:last-child)::after {
@@ -1500,7 +1494,7 @@ textarea.field {
   }
 
   .site .case-title {
-    font-size: 52px;
+    font-size: 44px;
   }
 
   .case-lede {
@@ -1517,7 +1511,7 @@ textarea.field {
   }
 
   .case-tools {
-    font-size: 20px;
+    font-size: 16px;
   }
 
   .case-thumbs {
