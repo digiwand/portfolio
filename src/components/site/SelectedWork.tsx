@@ -12,7 +12,7 @@ function SelectedWork() {
             <span className="eyebrow">{project.years}</span>
             <h3>{project.name}</h3>
             <p>{project.summary}</p>
-            <span className="work-panel-more" aria-hidden="true">Read the case study →</span>
+            <span className="work-panel-more" aria-hidden="true">See the details →</span>
           </Link>
         ))}
       </div>
