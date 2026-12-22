@@ -102,8 +102,8 @@ const light = {
   glassHover: 'linear-gradient(70deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.4))',
   headerBg: `rgba(${RGB.darkSlateBlue}, 0.72)`,
   headerInk: `rgb(${RGB.floralWhite})`,
-  navInk: `rgb(${RGB.darkSlateBlue})`,
-  navOnInk: `rgb(${RGB.floralWhite})`,
+  navInk: `rgb(${RGB.floralWhite})`,
+  navOnInk: `rgb(${RGB.darkSlateBlue})`,
   cardInk: `rgb(${RGB.darkSlateBlue})`,
 
   // -- General -----------------------------------------------------------------------------------
