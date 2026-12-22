@@ -227,7 +227,6 @@
 }
 
 .site-header {
-  position: relative;
   max-width: 1344px;
   height: 64px;
   margin: 0 auto;
@@ -258,8 +257,11 @@
   -webkit-backdrop-filter: blur(24px) saturate(150%);
 }
 
-/* A soft blur band under the attached bar, so content fades out before it reaches the bar. */
-.site-header::after {
+/*
+  A soft blur band under the attached bar, so content fades out before it reaches the bar.
+  It hangs off the wrap, not the bar: the bar's own backdrop-filter would stop a child from blurring the page.
+*/
+.site-header-wrap::after {
   content: "";
   position: absolute;
   left: 0;
@@ -275,7 +277,7 @@
   transition: opacity 0.35s ease;
 }
 
-.site-header-wrap[data-attached="true"] .site-header::after {
+.site-header-wrap[data-attached="true"]::after {
   opacity: 1;
 }
 
@@ -1185,7 +1187,7 @@ textarea.field {
     color: inherit;
   }
 
-  .site-header-wrap .site-header::after {
+  .site-header-wrap::after {
     opacity: 1;
   }
 
