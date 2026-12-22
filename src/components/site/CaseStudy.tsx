@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import TECH from 'constants/tech';
 import { getNextProject, type WorkProject } from 'constants/work';
@@ -9,7 +10,30 @@ interface Props {
 
 function CaseStudy({ project }: Props) {
   const next = getNextProject(project.slug);
-  const [leadImage, ...moreImages] = project.images;
+  const { images } = project;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const open = (index: number) => {
+    setOpenIndex(index);
+    dialogRef.current?.showModal();
+  };
+  const close = () => dialogRef.current?.close();
+  const step = useCallback((delta: number) => {
+    setOpenIndex((i) => (i === null ? i : (i + delta + images.length) % images.length));
+  }, [images.length]);
+
+  useEffect(() => {
+    if (openIndex === null) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') step(1);
+      if (event.key === 'ArrowLeft') step(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openIndex, step]);
+
+  const current = openIndex === null ? null : images[openIndex];
 
   return (
     <main className="case">
@@ -38,11 +62,18 @@ function CaseStudy({ project }: Props) {
         </dl>
       </section>
 
-      {leadImage && (
-        <figure className="case-figure case-figure-wide glass rise rise-2">
-          <img src={leadImage.src} alt={leadImage.alt} />
-          <figcaption>{leadImage.alt}</figcaption>
-        </figure>
+      {images.length > 0 && (
+        <ul className="case-thumbs rise rise-2" aria-label="Screenshots">
+          {images.map((image, index) => (
+            <li key={image.src}>
+              <button type="button" className="case-thumb glass" onClick={() => open(index)}>
+                <img src={image.src} alt="" loading={index === 0 ? undefined : 'lazy'} />
+                <span className="case-thumb-caption">{image.alt}</span>
+                <span className="visually-hidden">, view larger</span>
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
 
       <section className="case-section reveal" aria-labelledby="case-led">
@@ -65,23 +96,37 @@ function CaseStudy({ project }: Props) {
         </ul>
       </section>
 
-      {moreImages.length > 0 && (
-        <div className="case-figures">
-          {moreImages.map((image) => (
-            <figure key={image.src} className="case-figure glass reveal">
-              <img src={image.src} alt={image.alt} loading="lazy" />
-              <figcaption>{image.alt}</figcaption>
-            </figure>
-          ))}
-        </div>
-      )}
-
       {project.results && (
         <section className="case-section reveal" aria-labelledby="case-results">
           <h2 id="case-results">Results</h2>
           <p className="muted">{project.results}</p>
         </section>
       )}
+
+      <dialog
+        ref={dialogRef}
+        className="case-lightbox"
+        aria-label="Screenshot"
+        onClose={() => setOpenIndex(null)}
+        onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+      >
+        {current && (
+          <figure className="glass">
+            <img src={current.src} alt={current.alt} />
+            <figcaption>
+              <span>{current.alt}</span>
+              {images.length > 1 && (
+                <span className="case-lightbox-nav">
+                  <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot">←</button>
+                  <span className="muted">{`${(openIndex ?? 0) + 1} / ${images.length}`}</span>
+                  <button type="button" onClick={() => step(1)} aria-label="Next screenshot">→</button>
+                </span>
+              )}
+              <button type="button" className="case-lightbox-close" onClick={close} aria-label="Close">×</button>
+            </figcaption>
+          </figure>
+        )}
+      </dialog>
 
       <nav aria-label="Projects" className="case-pager reveal">
         <Link href="/#work">← All work</Link>
