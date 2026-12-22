@@ -203,13 +203,17 @@
 
 /* -- Header -------------------------------------------------------------------------------------- */
 
+/*
+  The wrap's height must not change when the bar attaches: a height change shifts the page under the
+  scroll threshold and the bar flickers between states. Attaching slides the wrap up with `top` instead.
+*/
 .site-header-wrap {
   position: sticky;
   top: 0;
   z-index: 20;
   padding: 24px 48px 0;
   pointer-events: none;
-  transition: padding 0.35s ease;
+  transition: top 0.35s ease, padding-left 0.35s ease, padding-right 0.35s ease;
 }
 
 .site-header-wrap > * {
@@ -217,7 +221,9 @@
 }
 
 .site-header-wrap[data-attached="true"] {
-  padding: 0;
+  top: -24px;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .site-header {
@@ -1058,6 +1064,7 @@ textarea.field {
 @media (max-width: 1023px) {
   .site-header-wrap,
   .site-header-wrap[data-attached="true"] {
+    top: 0;
     padding: 0;
   }
 

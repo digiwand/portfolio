@@ -5,7 +5,9 @@ import { IconDownload, IconMenu, IconMoon, IconSun } from 'components/site/icons
 import { useTheme } from 'theme/ThemeProvider';
 
 const RESUME_HREF = '/Resume-Ariella-Vu.pdf';
+/** Attach past this scroll offset, and detach only near the top, so the bar can't flicker at one spot. */
 const ATTACH_AFTER_PX = 40;
+const DETACH_BEFORE_PX = 8;
 
 interface Props {
   /** Prefix for section links: '' on the home page, '/' on other pages. */
@@ -18,7 +20,9 @@ function Header({ sectionBase = '' }: Props) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsAttached(window.scrollY > ATTACH_AFTER_PX);
+    const onScroll = () => setIsAttached((attached) => (
+      attached ? window.scrollY > DETACH_BEFORE_PX : window.scrollY > ATTACH_AFTER_PX
+    ));
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
