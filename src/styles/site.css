@@ -416,7 +416,7 @@
 .hero-cards {
   position: relative;
   flex: 0 0 540px;
-  height: 720px;
+  height: 560px;
   animation: site-rise 1.2s ease-out 0.25s both;
 }
 
@@ -431,18 +431,20 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 6px;
-  transition: translate 0.35s ease, scale 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  transition: translate 0.35s ease, scale 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
 }
 
-.hero-card-1 { left: 60px; top: 0; transform: rotate(3deg); }
-.hero-card-2 { left: 0; top: 245px; transform: rotate(-2deg); }
-.hero-card-3 { left: 120px; top: 490px; transform: rotate(1.5deg); }
+/* Cards overlap a little; upper cards sit on top so the overlap only covers the empty top of the card below. */
+.hero-card-1 { left: 60px; top: 0; z-index: 3; transform: rotate(3deg); }
+.hero-card-2 { left: 0; top: 165px; z-index: 2; transform: rotate(-2deg); }
+.hero-card-3 { left: 120px; top: 330px; z-index: 1; transform: rotate(1.5deg); }
 
 .site .hero-card:hover,
 .site .hero-card:focus-visible {
-  z-index: 2;
+  z-index: 4;
   color: inherit;
   translate: 0 -8px;
+  background: var(--theme-glass-hover);
   scale: 1.02;
   border-color: rgba(255, 255, 255, 0.6);
   box-shadow: 0 16px 48px rgba(31, 38, 135, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
@@ -994,6 +996,10 @@ textarea.field {
 /* -- Motion -------------------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   @supports (animation-timeline: scroll()) {
     .parallax {
       animation: linear both;
@@ -1019,9 +1025,9 @@ textarea.field {
 @keyframes parallax-orb-1 { to { transform: translateY(-160px); } }
 @keyframes parallax-orb-2 { to { transform: translateY(120px); } }
 @keyframes parallax-intro { to { transform: translateY(-140px); opacity: 0.15; } }
-@keyframes parallax-card-1 { from { transform: rotate(3deg); } to { transform: translateY(-260px) rotate(6deg); } }
-@keyframes parallax-card-2 { from { transform: rotate(-2deg); } to { transform: translateY(-190px) rotate(-4deg); } }
-@keyframes parallax-card-3 { from { transform: rotate(1.5deg); } to { transform: translateY(-120px) rotate(0deg); } }
+@keyframes parallax-card-1 { from { transform: rotate(3deg); } to { transform: translateY(-200px) rotate(5deg); } }
+@keyframes parallax-card-2 { from { transform: rotate(-2deg); } to { transform: translateY(-175px) rotate(-3deg); } }
+@keyframes parallax-card-3 { from { transform: rotate(1.5deg); } to { transform: translateY(-150px) rotate(0deg); } }
 
 @keyframes reveal {
   from { opacity: 0; transform: translateY(32px); }

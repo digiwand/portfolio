@@ -99,6 +99,7 @@ const light = {
   iris: `linear-gradient(100deg, rgb(${RGB.floralWhite}) 10%, rgb(${RGB.paleOrchid}) 40%,`
     + ` rgb(${RGB.bananaMania}) 65%, rgb(${RGB.celeste}) 90%)`,
   fieldBg: 'rgba(255, 255, 255, 0.14)',
+  glassHover: 'linear-gradient(70deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.55))',
   headerBg: `linear-gradient(70deg, rgba(${RGB.royalPurple}, 0.5), rgba(${RGB.purpleMountainMajesty}, 0.42))`,
 
   // -- General -----------------------------------------------------------------------------------
@@ -204,6 +205,7 @@ const dark: Partial<ColorMode> = {
   orb2: `rgba(${RGB.fandango}, 0.28)`,
   solid: `rgb(${RGB.cultured})`,
   onSolid: `rgb(${RGB.darkPurple})`,
+  glassHover: `linear-gradient(70deg, rgba(${RGB.spaceCadet}, 0.7), rgba(${RGB.spaceCadet}, 0.85))`,
   headerBg: `rgba(${RGB.darkPurple}, 0.82)`,
   iris: `linear-gradient(100deg, rgb(${RGB.cultured}) 10%, rgb(${RGB.orchid}) 40%,`
     + ` rgb(${RGB.orangeSunset}) 65%, rgb(${RGB.celeste}) 90%)`,
