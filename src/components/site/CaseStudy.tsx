@@ -39,20 +39,20 @@ function CaseStudy({ project }: Props) {
       </section>
 
       {leadImage && (
-        <figure className="case-figure case-figure-wide glass">
+        <figure className="case-figure case-figure-wide glass rise rise-2">
           <img src={leadImage.src} alt={leadImage.alt} />
           <figcaption>{leadImage.alt}</figcaption>
         </figure>
       )}
 
-      <section className="case-section" aria-labelledby="case-led">
+      <section className="case-section reveal" aria-labelledby="case-led">
         <h2 id="case-led">{project.ledHeading}</h2>
         <ul className="case-list">
           {project.led.map((item) => <li key={item}>{item}</li>)}
         </ul>
       </section>
 
-      <section className="case-section" aria-labelledby="case-tools">
+      <section className="case-section reveal" aria-labelledby="case-tools">
         <h2 id="case-tools">Tools</h2>
         <ul className="dot-list case-tools">
           {project.techKeys.map((key) => (
@@ -68,7 +68,7 @@ function CaseStudy({ project }: Props) {
       {moreImages.length > 0 && (
         <div className="case-figures">
           {moreImages.map((image) => (
-            <figure key={image.src} className="case-figure glass">
+            <figure key={image.src} className="case-figure glass reveal">
               <img src={image.src} alt={image.alt} loading="lazy" />
               <figcaption>{image.alt}</figcaption>
             </figure>
@@ -77,13 +77,13 @@ function CaseStudy({ project }: Props) {
       )}
 
       {project.results && (
-        <section className="case-section" aria-labelledby="case-results">
+        <section className="case-section reveal" aria-labelledby="case-results">
           <h2 id="case-results">Results</h2>
           <p className="muted">{project.results}</p>
         </section>
       )}
 
-      <nav aria-label="Projects" className="case-pager">
+      <nav aria-label="Projects" className="case-pager reveal">
         <Link href="/#work">← All work</Link>
         <Link href={`/work/${next.slug}`} className="pill glass case-next">
           <span className="muted">Next</span>

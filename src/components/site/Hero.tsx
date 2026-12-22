@@ -8,21 +8,23 @@ function Hero() {
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="hero-intro parallax parallax-intro">
-        <p className="hero-eyebrow">Software engineer</p>
-        <h1 id="hero-title" className="hero-title">
-          Secure systems,
-          {' '}
-          <span className="iris-text">elegant</span>
-          {' '}
-          solutions.
-        </h1>
-        <p className="hero-lede">
-          I&apos;m Ariella. Twelve years building for the web, most recently security work on MetaMask.
-          Based nowhere, at home in 40+ countries.
-        </p>
-        <div className="button-row">
-          <a href="#work" className="pill pill-solid">See my work</a>
-          <a href="#contact" className="pill glass">Get in touch</a>
+        <div className="rise">
+          <p className="hero-eyebrow">Software engineer</p>
+          <h1 id="hero-title" className="hero-title">
+            Secure systems,
+            {' '}
+            <span className="iris-text">elegant</span>
+            {' '}
+            solutions.
+          </h1>
+          <p className="hero-lede">
+            I&apos;m Ariella. Eleven years building for the web, most recently security work on MetaMask.
+            Based nowhere, at home in 40+ countries.
+          </p>
+          <div className="button-row">
+            <a href="#work" className="pill pill-solid">See my work</a>
+            <a href="#contact" className="pill glass">Get in touch</a>
+          </div>
         </div>
       </div>
 
