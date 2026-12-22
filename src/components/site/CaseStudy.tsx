@@ -34,6 +34,10 @@ function CaseStudy({ project }: Props) {
   }, [openIndex, step]);
 
   const current = openIndex === null ? null : images[openIndex];
+  const subtitle = project.facts
+    .filter((fact) => fact.label === 'Role' || fact.label === 'Focus')
+    .map((fact) => fact.value)
+    .join(' · ');
 
   return (
     <main className="case">
@@ -107,26 +111,52 @@ function CaseStudy({ project }: Props) {
       <dialog
         ref={dialogRef}
         className="case-lightbox"
-        aria-label="Screenshot"
+        aria-label={`${project.name} screenshots`}
         onClose={() => setOpenIndex(null)}
-        onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+        onClick={(event) => {
+          const target = event.target as HTMLElement;
+          if (target === event.currentTarget || target.classList.contains('case-lightbox-stage')) close();
+        }}
       >
-        {current && (
-          <figure className="glass">
-            <img src={current.src} alt={current.alt} />
-            <figcaption>
-              <span>{current.alt}</span>
-              {images.length > 1 && (
-                <span className="case-lightbox-nav">
-                  <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot">←</button>
-                  <span className="muted">{`${(openIndex ?? 0) + 1} / ${images.length}`}</span>
-                  <button type="button" onClick={() => step(1)} aria-label="Next screenshot">→</button>
+        {current && openIndex !== null && (
+          <div className="case-lightbox-stage">
+            <p className="case-lightbox-title">{project.name}</p>
+            {subtitle && <p className="case-lightbox-sub">{subtitle}</p>}
+            <figure className="case-lightbox-shot">
+              <img src={current.src} alt={current.alt} />
+            </figure>
+            <p className="case-lightbox-caption">{current.alt}</p>
+            {images.length > 1 && (
+              <div className="case-lightbox-dots">
+                {images.map((image, index) => (
+                  <button
+                    key={image.src}
+                    type="button"
+                    className={index === openIndex ? 'is-current' : undefined}
+                    aria-label={`Show ${image.alt}`}
+                    aria-current={index === openIndex ? 'true' : undefined}
+                    onClick={() => setOpenIndex(index)}
+                  />
+                ))}
+                <span className="case-lightbox-count">
+                  <b>{String(openIndex + 1).padStart(2, '0')}</b>
+                  {` / ${String(images.length).padStart(2, '0')}`}
                 </span>
-              )}
-              <button type="button" className="case-lightbox-close" onClick={close} aria-label="Close">×</button>
-            </figcaption>
-          </figure>
+              </div>
+            )}
+          </div>
         )}
+        {images.length > 1 && (
+          <>
+            <button type="button" className="case-lightbox-arrow is-prev" onClick={() => step(-1)} aria-label="Previous screenshot">
+              ‹
+            </button>
+            <button type="button" className="case-lightbox-arrow is-next" onClick={() => step(1)} aria-label="Next screenshot">
+              ›
+            </button>
+          </>
+        )}
+        <button type="button" className="case-lightbox-close" onClick={close} aria-label="Close">×</button>
       </dialog>
 
       <nav aria-label="Projects" className="case-pager reveal">

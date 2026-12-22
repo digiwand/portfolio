@@ -1128,61 +1128,149 @@ textarea.field {
 }
 
 .case-lightbox {
-  max-width: min(1200px, 92vw);
-  max-height: 92vh;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: var(--theme-header-ink);
 }
 
 .case-lightbox::backdrop {
-  background: rgba(20, 12, 40, 0.55);
-  backdrop-filter: blur(8px);
+  background: var(--theme-lightbox-veil);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
 }
 
-.case-lightbox figure {
+.case-lightbox-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 32px 96px;
+  text-align: center;
+}
+
+.case-lightbox-title {
   margin: 0;
-  padding: 12px;
-  border-radius: 22px;
+  font: 300 36px/1.1 var(--font-heading);
+  text-shadow: var(--theme-text-shadow);
 }
 
-.case-lightbox img {
-  display: block;
-  max-width: 100%;
-  max-height: calc(92vh - 90px);
-  margin: 0 auto;
+.case-lightbox-sub {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: rgba(255, 250, 240, 0.78);
+}
+
+.case-lightbox-shot {
+  position: relative;
+  margin: 24px 0 0;
   border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(31, 22, 80, 0.45);
 }
 
-.case-lightbox figcaption {
+.case-lightbox-shot::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 64px;
+  background: linear-gradient(transparent, rgba(71, 60, 139, 0.35));
+  pointer-events: none;
+}
+
+.case-lightbox-shot img {
+  display: block;
+  max-width: min(1100px, calc(100vw - 192px));
+  max-height: calc(100vh - 280px);
+  width: auto;
+  height: auto;
+}
+
+.case-lightbox-caption {
+  margin: 18px 0 10px;
+  font-size: 17px;
+}
+
+.case-lightbox-dots {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 6px 2px;
+  gap: 4px;
   font-size: 14px;
+  color: rgba(255, 250, 240, 0.78);
 }
 
-.case-lightbox figcaption > span:first-child {
-  flex: 1;
+.case-lightbox-dots button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 240, 0.45) 0 3.5px, transparent 4px);
+  transition: background 0.3s ease;
 }
 
-.case-lightbox-nav {
+.case-lightbox-dots button.is-current {
+  background: radial-gradient(circle, #f9c6fa 0 3.5px, rgba(249, 198, 250, 0.35) 4.5px, transparent 8px);
+}
+
+.case-lightbox-count {
+  margin-left: 12px;
+  letter-spacing: 0.04em;
+}
+
+.case-lightbox-count b {
+  font-weight: 500;
+  color: var(--theme-header-ink);
+}
+
+.case-lightbox-arrow,
+.case-lightbox-close {
+  position: fixed;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  transition: background 0.3s ease, opacity 0.3s ease;
 }
 
-.case-lightbox button {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 18px;
-  line-height: 1;
+.case-lightbox-arrow {
+  top: 50%;
+  width: 56px;
+  height: 96px;
+  translate: 0 -50%;
+  border-radius: 16px;
+  font: 200 64px/1 var(--font-body);
+  opacity: 0.85;
 }
 
-.case-lightbox button:hover,
-.case-lightbox button:focus-visible {
-  background: var(--theme-glass-hover);
+.case-lightbox-arrow.is-prev { left: 24px; }
+.case-lightbox-arrow.is-next { right: 24px; }
+
+.case-lightbox-close {
+  top: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #f9c6fa;
+  border-radius: 50%;
+  background: rgba(71, 60, 139, 0.25);
+  font-size: 22px;
+}
+
+.case-lightbox-arrow:hover,
+.case-lightbox-arrow:focus-visible,
+.case-lightbox-close:hover,
+.case-lightbox-close:focus-visible {
+  opacity: 1;
+  background: rgba(255, 250, 240, 0.14);
 }
 
 .case-section {
@@ -1547,6 +1635,27 @@ textarea.field {
 
   .case-tools {
     font-size: 20px;
+  }
+
+  .case-lightbox-stage {
+    padding: 72px 16px 32px;
+  }
+
+  .case-lightbox-title {
+    font-size: 28px;
+  }
+
+  .case-lightbox-shot img {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 300px);
+  }
+
+  .case-lightbox-arrow {
+    top: auto;
+    bottom: 16px;
+    translate: none;
+    height: 56px;
+    font-size: 44px;
   }
 
   .case-thumbs {
