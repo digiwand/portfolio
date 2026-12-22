@@ -40,21 +40,19 @@ function CaseStudy({ project }: Props) {
       <Link href="/#work" className="case-back">← All work</Link>
 
       <section className="case-intro rise" aria-labelledby="case-title">
-        <div>
-          <p className="eyebrow">{`Case study · ${project.dates}`}</p>
-          <h1 id="case-title" className="case-title">{project.name}</h1>
-          <p className="case-lede">{project.intro}</p>
-          {project.site && (
-            <p className="case-lede">
-              <a className="text-link-underline" href={project.site.href} rel="noopener noreferrer" target="_blank">
-                {project.site.label}
-              </a>
-            </p>
-          )}
-        </div>
+        <p className="eyebrow">{project.dates}</p>
+        <h1 id="case-title" className="case-title">{project.name}</h1>
+        <p className="case-lede">{project.intro}</p>
+        {project.site && (
+          <p className="case-lede">
+            <a className="text-link-underline" href={project.site.href} rel="noopener noreferrer" target="_blank">
+              {project.site.label}
+            </a>
+          </p>
+        )}
         <dl className="case-facts">
           {project.facts.map((fact) => (
-            <div key={fact.label} className="glass">
+            <div key={fact.label}>
               <dt>{fact.label}</dt>
               <dd>{fact.value}</dd>
             </div>
@@ -63,17 +61,20 @@ function CaseStudy({ project }: Props) {
       </section>
 
       {images.length > 0 && (
-        <ul className="case-thumbs rise rise-2" aria-label="Screenshots">
-          {images.map((image, index) => (
-            <li key={image.src}>
-              <button type="button" className="case-thumb glass" onClick={() => open(index)}>
-                <img src={image.src} alt="" loading={index === 0 ? undefined : 'lazy'} />
-                <span className="case-thumb-caption">{image.alt}</span>
-                <span className="visually-hidden">, view larger</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        <section className="case-section rise rise-2" aria-labelledby="case-screens">
+          <h2 id="case-screens">Screens</h2>
+          <ul className="case-thumbs">
+            {images.map((image, index) => (
+              <li key={image.src}>
+                <button type="button" className="case-thumb glass" onClick={() => open(index)}>
+                  <img src={image.src} alt="" loading={index === 0 ? undefined : 'lazy'} />
+                  <span className="case-thumb-caption">{image.alt}</span>
+                  <span className="visually-hidden">, view larger</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section className="case-section reveal" aria-labelledby="case-led">
