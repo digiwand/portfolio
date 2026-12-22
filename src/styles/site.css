@@ -392,13 +392,6 @@
   text-shadow: var(--theme-text-shadow);
 }
 
-.iris-text {
-  background: var(--theme-iris);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .hero-lede {
   margin: 28px 0 36px;
   max-width: 480px;
