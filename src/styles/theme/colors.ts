@@ -105,6 +105,7 @@ const light = {
   navInk: `rgb(${RGB.floralWhite})`,
   navOnInk: `rgb(${RGB.darkSlateBlue})`,
   cardInk: '#5B4BA6',
+  lightboxVeil: 'rgba(71, 60, 139, 0.55)',
 
   // -- General -----------------------------------------------------------------------------------
 
@@ -215,6 +216,7 @@ const dark: Partial<ColorMode> = {
   navInk: `rgb(${RGB.cultured})`,
   navOnInk: `rgb(${RGB.darkPurple})`,
   cardInk: `rgba(${RGB.cultured}, 0.92)`,
+  lightboxVeil: 'rgba(19, 18, 42, 0.62)',
   iris: `linear-gradient(100deg, rgb(${RGB.cultured}) 10%, rgb(${RGB.orchid}) 40%,`
     + ` rgb(${RGB.orangeSunset}) 65%, rgb(${RGB.celeste}) 90%)`,
 
