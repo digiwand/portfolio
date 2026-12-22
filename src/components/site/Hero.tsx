@@ -10,16 +10,13 @@ function Hero() {
       <div className="hero-intro parallax parallax-intro">
         <div className="rise">
           <p className="hero-eyebrow">Software engineer</p>
-          <h1 id="hero-title" className="hero-title">
-            Secure systems,
-            {' '}
-            <span className="iris-text">elegant</span>
-            {' '}
-            solutions.
-          </h1>
+          <h1 id="hero-title" className="hero-title">Secure systems, performant solutions.</h1>
           <p className="hero-lede">
-            I&apos;m Ariella. Eleven years building for the web, most recently security work on MetaMask.
-            Based nowhere, at home in 40+ countries.
+            I&apos;m Ariella. Eleven years building for the web, most recently secure transaction confirmations
+            at MetaMask. Check out my latest project,
+            {' '}
+            <Link href="/work/tide-timers" className="text-link-underline">Tide Timers</Link>
+            , a PWA.
           </p>
           <div className="button-row">
             <a href="#work" className="pill pill-solid">See my work</a>
