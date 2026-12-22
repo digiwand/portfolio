@@ -28,6 +28,7 @@ function WorkPage({ slug }: Props) {
       description={project.intro}
       path={`/work/${project.slug}`}
       sectionBase="/"
+      activeSection="work"
     >
       <CaseStudy project={project} />
     </SiteLayout>

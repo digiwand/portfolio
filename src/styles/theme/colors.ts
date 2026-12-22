@@ -99,8 +99,12 @@ const light = {
   iris: `linear-gradient(100deg, rgb(${RGB.floralWhite}) 10%, rgb(${RGB.paleOrchid}) 40%,`
     + ` rgb(${RGB.bananaMania}) 65%, rgb(${RGB.celeste}) 90%)`,
   fieldBg: 'rgba(255, 255, 255, 0.14)',
-  glassHover: 'linear-gradient(70deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.55))',
-  headerBg: `linear-gradient(70deg, rgba(${RGB.royalPurple}, 0.5), rgba(${RGB.purpleMountainMajesty}, 0.42))`,
+  glassHover: 'linear-gradient(70deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.4))',
+  headerBg: `rgba(${RGB.darkSlateBlue}, 0.72)`,
+  headerInk: `rgb(${RGB.floralWhite})`,
+  navInk: `rgb(${RGB.darkSlateBlue})`,
+  navOnInk: `rgb(${RGB.floralWhite})`,
+  cardInk: `rgb(${RGB.darkSlateBlue})`,
 
   // -- General -----------------------------------------------------------------------------------
 
@@ -205,8 +209,12 @@ const dark: Partial<ColorMode> = {
   orb2: `rgba(${RGB.fandango}, 0.28)`,
   solid: `rgb(${RGB.cultured})`,
   onSolid: `rgb(${RGB.darkPurple})`,
-  glassHover: `linear-gradient(70deg, rgba(${RGB.spaceCadet}, 0.7), rgba(${RGB.spaceCadet}, 0.85))`,
-  headerBg: `rgba(${RGB.darkPurple}, 0.82)`,
+  glassHover: `linear-gradient(70deg, rgba(${RGB.davysGrey}, 0.32), rgba(${RGB.davysGrey}, 0.5))`,
+  headerBg: `rgba(${RGB.darkSlateBlue}, 0.55)`,
+  headerInk: `rgb(${RGB.cultured})`,
+  navInk: `rgb(${RGB.cultured})`,
+  navOnInk: `rgb(${RGB.darkPurple})`,
+  cardInk: `rgba(${RGB.cultured}, 0.92)`,
   iris: `linear-gradient(100deg, rgb(${RGB.cultured}) 10%, rgb(${RGB.orchid}) 40%,`
     + ` rgb(${RGB.orangeSunset}) 65%, rgb(${RGB.celeste}) 90%)`,
 
