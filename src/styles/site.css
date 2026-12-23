@@ -1671,7 +1671,6 @@ textarea.field {
 
   .site-header-wrap::after {
     opacity: 1;
-    translate: 0 0;
   }
 
   .site-header-wrap[data-attached="false"] .site-nav {
