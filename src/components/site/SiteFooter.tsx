@@ -4,12 +4,6 @@ const FOOTER_LINKS = [
   { label: 'LinkedIn', href: SOCIAL.linkedin.url },
   { label: 'GitHub', href: SOCIAL.github.url },
   { label: 'Stack Overflow', href: SOCIAL.stackoverflow.url },
-  { label: 'CodePen', href: SOCIAL.codepen.url },
-  { label: 'Replit', href: SOCIAL.replit.url },
-  { label: 'JSFiddle', href: SOCIAL.jsfiddle.url },
-  { label: 'Instagram', href: SOCIAL.instagram.url },
-  { label: 'Twitter', href: SOCIAL.twitter.url },
-  { label: 'Nomad List', href: SOCIAL.nomadlist.url },
 ];
 
 function SiteFooter() {
