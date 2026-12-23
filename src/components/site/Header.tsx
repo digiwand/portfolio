@@ -128,7 +128,7 @@ function Header({ sectionBase = '', staticActiveId }: Props) {
               </a>
             ))}
           </div>
-          <a href={RESUME_HREF} download className="pill pill-glass resume-pill" aria-label="Download résumé">
+          <a href={RESUME_HREF} download className="pill nav-outline resume-pill" aria-label="Download résumé">
             <IconDownload />
             <span className="resume-label">Résumé</span>
           </a>

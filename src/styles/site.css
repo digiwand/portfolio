@@ -149,8 +149,8 @@
 /*
   Buttons come in three variants that share .pill:
   - .pill-solid.glow-ring: primary actions (See my work, Send message)
-  - .pill-glass: secondary actions (Get in touch, Next project, contact topics, Résumé); a still 2px edge on hover
-  - .nav-outline: header controls
+  - .pill-glass: secondary actions (Get in touch, Next project, contact topics); a still 2px edge on hover
+  - .nav-outline: header controls (Résumé, theme, menu); glass at rest, fills white on hover
 */
 .pill-glass {
   position: relative;
@@ -320,8 +320,9 @@
   animation: site-rise 1.2s ease-out both;
 }
 
-.rise-2 { animation-delay: 0.15s; }
-.rise-3 { animation-delay: 0.3s; }
+.rise-2 { animation-delay: 0.08s; }
+.rise-3 { animation-delay: 0.16s; }
+.rise-4 { animation-delay: 0.24s; }
 
 /* -- Header -------------------------------------------------------------------------------------- */
 
@@ -479,8 +480,10 @@
 }
 
 .nav-outline {
-  border: 1px solid currentColor;
-  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: inherit;
   transition: background 0.25s ease, color 0.25s ease, width 0.35s ease;
 }
@@ -503,10 +506,6 @@
   padding: 0 16px;
   letter-spacing: 0.16em;
   font: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .resume-pill svg {
@@ -639,11 +638,28 @@
   position: relative;
   flex: 0 0 540px;
   height: 640px;
-  animation: site-rise 1.2s ease-out 0.25s both;
+}
+
+/* Each card rises in on its own, one after another, after the intro. */
+.hero-card-slot {
+  position: absolute;
+  width: 400px;
+  height: 220px;
+  animation: site-rise 1.1s ease-out both;
+}
+
+.hero-card-slot-1 { left: 60px; top: 0; z-index: 3; animation-delay: 0.36s; }
+.hero-card-slot-2 { left: 0; top: 210px; z-index: 2; animation-delay: 0.48s; }
+.hero-card-slot-3 { left: 120px; top: 420px; z-index: 1; animation-delay: 0.6s; }
+
+.hero-card-slot:has(.hero-card:hover, .hero-card:focus-visible) {
+  z-index: 4;
 }
 
 .hero-card {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 400px;
   height: 220px;
   padding: 28px;
@@ -653,7 +669,7 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 6px;
-  transition: translate 0.45s ease, transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease,
+  transition: transform 0.45s ease, rotate 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease,
     opacity 0.45s ease;
 }
 
@@ -663,16 +679,16 @@
 }
 
 /* Cards overlap a little; upper cards sit on top so the overlap only covers the empty top of the card below. */
-.hero-card-1 { left: 60px; top: 0; z-index: 3; transform: rotate(2deg); }
-.hero-card-2 { left: 0; top: 210px; z-index: 2; transform: rotate(-1.5deg); }
-.hero-card-3 { left: 120px; top: 420px; z-index: 1; transform: rotate(1deg); }
+/* Rest tilt uses `rotate`, scroll parallax uses `translate` and the hover lift uses `transform`, so none override another. */
+.hero-card-1 { rotate: 2deg; }
+.hero-card-2 { rotate: -1.5deg; }
+.hero-card-3 { rotate: 1deg; }
 
 .site .hero-card:hover,
 .site .hero-card:focus-visible {
-  z-index: 4;
   color: inherit;
-  transform: none;
-  translate: 0 -6px;
+  transform: translateY(-6px);
+  rotate: 0deg;
   border-color: transparent;
   box-shadow: var(--card-lift-shadow);
 }
@@ -1574,9 +1590,9 @@ textarea.field {
 @keyframes parallax-orb-1 { to { transform: translateY(-160px); } }
 @keyframes parallax-orb-2 { to { transform: translateY(120px); } }
 @keyframes parallax-intro { to { transform: translateY(-140px); opacity: 0.15; } }
-@keyframes parallax-card-1 { from { transform: rotate(2deg); } to { transform: translateY(-200px) rotate(4deg); } }
-@keyframes parallax-card-2 { from { transform: rotate(-1.5deg); } to { transform: translateY(-175px) rotate(-2.5deg); } }
-@keyframes parallax-card-3 { from { transform: rotate(1deg); } to { transform: translateY(-150px) rotate(0deg); } }
+@keyframes parallax-card-1 { to { translate: 0 -200px; } }
+@keyframes parallax-card-2 { to { translate: 0 -175px; } }
+@keyframes parallax-card-3 { to { translate: 0 -150px; } }
 
 @keyframes reveal {
   from { opacity: 0; transform: translateY(32px); }
@@ -1586,7 +1602,7 @@ textarea.field {
 @media (prefers-reduced-motion: reduce) {
   .drift,
   .rise,
-  .hero-cards,
+  .hero-card-slot,
   .glow-ring,
   .orbit-spin-1,
   .orbit-spin-2,

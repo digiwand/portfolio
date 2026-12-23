@@ -8,10 +8,10 @@ function Hero() {
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
       <div className="hero-intro parallax parallax-intro">
-        <div className="rise">
-          <p className="hero-eyebrow">Software engineer</p>
-          <h1 id="hero-title" className="hero-title">Secure systems, performant solutions.</h1>
-          <p className="hero-lede">
+        <div>
+          <p className="hero-eyebrow rise">Software engineer</p>
+          <h1 id="hero-title" className="hero-title rise rise-2">Secure systems, performant solutions.</h1>
+          <p className="hero-lede rise rise-3">
             I&apos;m Ariella. Eleven years building for the web, most recently secure transaction confirmations
             at MetaMask. Check out my latest project,
             {' '}
@@ -20,7 +20,7 @@ function Hero() {
             </a>
             , a PWA.
           </p>
-          <div className="button-row">
+          <div className="button-row rise rise-4">
             <a href="#work" className="pill pill-solid glow-ring">See my work</a>
             <a href="#contact" className="pill pill-glass glass">Get in touch</a>
           </div>
@@ -29,16 +29,17 @@ function Hero() {
 
       <div className="hero-cards" aria-hidden="true">
         {HERO_CARDS.map((project, index) => (
-          <Link
-            key={project.slug}
-            href={`/work/${project.slug}`}
-            tabIndex={-1}
-            className={`hero-card hero-card-${index + 1} glass parallax parallax-card-${index + 1}`}
-          >
-            <span className="eyebrow">{project.heroCard?.eyebrow}</span>
-            <span className="hero-card-name">{project.name}</span>
-            <span className="hero-card-blurb">{project.heroCard?.blurb}</span>
-          </Link>
+          <div key={project.slug} className={`hero-card-slot hero-card-slot-${index + 1}`}>
+            <Link
+              href={`/work/${project.slug}`}
+              tabIndex={-1}
+              className={`hero-card hero-card-${index + 1} glass parallax parallax-card-${index + 1}`}
+            >
+              <span className="eyebrow">{project.heroCard?.eyebrow}</span>
+              <span className="hero-card-name">{project.name}</span>
+              <span className="hero-card-blurb">{project.heroCard?.blurb}</span>
+            </Link>
+          </div>
         ))}
       </div>
     </section>

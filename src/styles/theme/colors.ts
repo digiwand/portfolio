@@ -210,7 +210,7 @@ const dark: Partial<ColorMode> = {
   glass: 'linear-gradient(70deg, rgba(180, 192, 215, 0.08), rgba(190, 202, 225, 0.17))',
   glassLine: 'rgba(196, 206, 226, 0.24)',
   orb1: 'rgba(150, 170, 200, 0.14)',
-  orb2: 'rgba(155, 243, 251, 0.1)',
+  orb2: 'transparent',
   solid: '#EEF2FA',
   onSolid: '#1C2534',
   glassHover: 'linear-gradient(70deg, rgba(180, 192, 215, 0.16), rgba(190, 202, 225, 0.28))',
@@ -226,15 +226,13 @@ const dark: Partial<ColorMode> = {
   // -- General -------------------------------------------------------------------------------
 
   backgroundMain:
-    // Moonlit glass: slate blue-gray with a pale moon glow at the top right and a faint aqua glow low on the left.
-    'radial-gradient(circle at 75% -5%, rgba(205, 218, 240, 0.26), transparent 35%),'
-    + 'radial-gradient(circle at 5% 90%, rgba(155, 243, 251, 0.1), transparent 40%),'
+    // Moonlit glass: slate blue-gray with a faint aqua glow low on the left.
+    'radial-gradient(circle at 5% 90%, rgba(155, 243, 251, 0.1), transparent 40%),'
     + 'radial-gradient(circle at 45% 65%, rgba(112, 132, 168, 0.16), transparent 50%),'
     + 'linear-gradient(170deg, #1C2534, #141B28 55%, #0E131C)',
 
   backgroundMainMobile:
-    'radial-gradient(circle at 80% -5%, rgba(205, 218, 240, 0.22), transparent 40%),'
-    + 'linear-gradient(170deg, #1C2534, #141B28 55%, #0E131C)',
+    'linear-gradient(170deg, #1C2534, #141B28 55%, #0E131C)',
 
   glassBg: `linear-gradient(70deg, rgba(${RGB.davysGrey}, 0.18), rgba(${RGB.davysGrey}, 0.35))`,
   glassBorder: '1rem solid rgba(120, 120, 120, 0.18)',
