@@ -84,6 +84,8 @@ const light = {
   // -- Defaults -----------------------------------------------------------------------------------
 
   background: `rgb(${RGB.bananaMania})`,
+  /** Shown for a moment while the page loads and during theme switches. Try others with ?load= (theme-init.js). */
+  loadBackground: '#A99BD9',
   text: 'floralwhite',
 
   // -- Layered glass redesign --------------------------------------------------------------------
@@ -199,6 +201,7 @@ const dark: Partial<ColorMode> = {
   // -- Defaults -----------------------------------------------------------------------------------
 
   background: `rgb(${RGB.xiketic})`,
+  loadBackground: `rgb(${RGB.xiketic})`,
   text: `rgb(${RGB.cultured})`,
 
   // -- Layered glass redesign --------------------------------------------------------------------

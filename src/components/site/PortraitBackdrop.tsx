@@ -1,4 +1,4 @@
-import { useCallback, useRef, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 /**
  * Glass circle with two orbit rings and three iridescent dots behind the About photo.
@@ -15,24 +15,37 @@ function Portrait() {
     figure.style.setProperty('--my', y.toFixed(2));
   }, []);
 
-  const onMouseMove = useCallback((event: MouseEvent<HTMLElement>) => {
-    if (frame.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const { clientX, clientY } = event;
-    frame.current = window.requestAnimationFrame(() => {
-      frame.current = 0;
-      const clamp = (value: number) => Math.max(-1, Math.min(1, value));
-      setPointer(
-        clamp(((clientX - rect.left) / rect.width) * 2 - 1),
-        clamp(((clientY - rect.top) / rect.height) * 2 - 1),
-      );
-    });
+  // Dots react while the pointer is on or near the portrait, and settle back once it moves away.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const reach = 2.2;
+    const onMove = (event: PointerEvent) => {
+      if (frame.current) return;
+      const { clientX, clientY } = event;
+      frame.current = window.requestAnimationFrame(() => {
+        frame.current = 0;
+        const figure = figureRef.current;
+        if (!figure) return;
+        const rect = figure.getBoundingClientRect();
+        const x = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const y = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        if (Math.hypot(x, y) > reach) {
+          setPointer(0, 0);
+          return;
+        }
+        const clamp = (value: number) => Math.max(-1.2, Math.min(1.2, value));
+        setPointer(clamp(x), clamp(y));
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      if (frame.current) window.cancelAnimationFrame(frame.current);
+    };
   }, [setPointer]);
 
-  const onMouseLeave = useCallback(() => setPointer(0, 0), [setPointer]);
-
   return (
-    <figure ref={figureRef} className="portrait" onMouseMove={onMouseMove} onMouseLeave={onMouseLeave}>
+    <figure ref={figureRef} className="portrait">
       <svg className="portrait-layer" viewBox="0 0 200 200" aria-hidden="true">
         <defs>
           <radialGradient id="portrait-glow">

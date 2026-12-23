@@ -187,7 +187,7 @@ function CaseStudy({ project }: Props) {
 
       <nav aria-label="Projects" className="case-pager reveal">
         <Link href="/#work">← All work</Link>
-        <Link href={`/work/${next.slug}`} className="pill glass case-next">
+        <Link href={`/work/${next.slug}`} className="pill pill-glass glass case-next">
           <span className="muted">Next</span>
           {`${next.name} →`}
         </Link>

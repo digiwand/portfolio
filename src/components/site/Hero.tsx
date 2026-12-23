@@ -20,7 +20,7 @@ function Hero() {
           </p>
           <div className="button-row">
             <a href="#work" className="pill pill-solid glow-ring">See my work</a>
-            <a href="#contact" className="pill glass">Get in touch</a>
+            <a href="#contact" className="pill pill-glass glass">Get in touch</a>
           </div>
         </div>
       </div>

@@ -123,7 +123,26 @@
 
 .site .pill-solid:hover {
   color: var(--theme-on-solid);
-  opacity: 0.92;
+}
+
+/*
+  Buttons come in three variants that share .pill:
+  - .pill-solid.glow-ring: primary actions (See my work, Send message)
+  - .pill-glass: secondary actions (Get in touch, Next project, contact topics); same lift and edge as the cards
+  - .nav-outline: header controls
+*/
+.pill-glass {
+  position: relative;
+  color: inherit;
+  transition: translate 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.site .pill-glass:hover,
+.site .pill-glass:focus-visible {
+  color: inherit;
+  translate: 0 -2px;
+  border-color: transparent;
+  box-shadow: var(--card-lift-shadow);
 }
 
 /*
@@ -431,6 +450,7 @@
 .site .nav-outline:focus-visible {
   background: var(--theme-nav-ink);
   color: var(--theme-nav-on-ink);
+  text-shadow: none;
 }
 
 .site .site-header-wrap[data-attached="true"] .nav-outline:hover,
@@ -581,7 +601,13 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: 6px;
-  transition: translate 0.45s ease, transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+  transition: translate 0.45s ease, transform 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease,
+    opacity 0.45s ease;
+}
+
+/* Hovering one card fades the other two back. */
+.hero-cards:has(.hero-card:hover, .hero-card:focus-visible) .hero-card:not(:hover, :focus-visible) {
+  opacity: 0.25;
 }
 
 /* Cards overlap a little; upper cards sit on top so the overlap only covers the empty top of the card below. */
@@ -624,7 +650,8 @@
 
 .hero-card::before,
 .work-panel::before,
-.case-thumb::before {
+.case-thumb::before,
+.pill-glass::before {
   content: '';
   position: absolute;
   inset: -1px;
@@ -644,7 +671,9 @@
 .work-panel:hover::before,
 .work-panel:focus-visible::before,
 .case-thumb:hover::before,
-.case-thumb:focus-visible::before {
+.case-thumb:focus-visible::before,
+.pill-glass:hover::before,
+.pill-glass:focus-visible::before {
   opacity: 1;
 }
 
@@ -794,12 +823,12 @@
 }
 
 .orbit-follow {
-  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.orbit-follow-1 { transform: translate(calc(var(--mx) * 7px), calc(var(--my) * 7px)); }
-.orbit-follow-2 { transform: translate(calc(var(--mx) * -5px), calc(var(--my) * -5px)); }
-.orbit-follow-3 { transform: translate(calc(var(--mx) * 4px), calc(var(--my) * -4px)); }
+.orbit-follow-1 { transform: translate(calc(var(--mx) * 16px), calc(var(--my) * 16px)); }
+.orbit-follow-2 { transform: translate(calc(var(--mx) * -12px), calc(var(--my) * -12px)); }
+.orbit-follow-3 { transform: translate(calc(var(--mx) * 10px), calc(var(--my) * -10px)); }
 
 @keyframes orbit-spin {
   to { transform: rotate(360deg); }
@@ -859,18 +888,7 @@
   margin-bottom: 24px;
 }
 
-.topic-button {
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 999px;
-  color: var(--theme-text);
-  cursor: pointer;
-  font: 300 18px var(--font-barlow);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.topic-button[aria-pressed="true"] {
+.site .topic-button[aria-pressed="true"] {
   background: var(--theme-solid);
   color: var(--theme-on-solid);
 }
@@ -926,6 +944,7 @@ textarea.field {
 }
 
 .form-footer {
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-items: center;

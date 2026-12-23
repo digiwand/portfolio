@@ -96,7 +96,7 @@ function ContactForm() {
               <button
                 key={item.id}
                 type="button"
-                className="topic-button glass"
+                className="pill pill-glass glass topic-button"
                 aria-pressed={item.id === topic}
                 onClick={() => setTopic(item.id)}
               >
@@ -200,7 +200,7 @@ function ContactForm() {
                 {' '}
                 apply.
               </div>
-              <button type="submit" className="pill pill-solid" disabled={status === 'sending'}>
+              <button type="submit" className="pill pill-solid glow-ring" disabled={status === 'sending'}>
                 {status === 'sending' ? 'Sending…' : 'Send message'}
               </button>
             </div>
