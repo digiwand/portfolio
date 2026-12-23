@@ -15,7 +15,9 @@ function Hero() {
             I&apos;m Ariella. Eleven years building for the web, most recently secure transaction confirmations
             at MetaMask. Check out my latest project,
             {' '}
-            <Link href="/work/tide-timers" className="text-link-underline">Tide Timers</Link>
+            <a href="https://tide.ariella.dev" className="text-link-underline" rel="noopener noreferrer" target="_blank">
+              Tide Timers
+            </a>
             , a PWA.
           </p>
           <div className="button-row">

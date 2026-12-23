@@ -134,13 +134,12 @@
 .pill-glass {
   position: relative;
   color: inherit;
-  transition: translate 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+  transition: box-shadow 0.45s ease, border-color 0.45s ease;
 }
 
 .site .pill-glass:hover,
 .site .pill-glass:focus-visible {
   color: inherit;
-  translate: 0 -2px;
   border-color: transparent;
   box-shadow: var(--card-lift-shadow);
 }
@@ -235,6 +234,7 @@
 .site .text-link-underline:hover {
   color: var(--theme-link-hover);
   text-decoration-color: currentColor;
+  text-shadow: none;
 }
 
 .dot-list {
@@ -287,45 +287,41 @@
   The wrap's height must not change when the bar attaches: a height change shifts the page under the
   scroll threshold and the bar flickers between states. Attaching slides the wrap up with `top` instead.
 */
+/*
+  The bar spans the full width at all times. At the top of the page it's tall and clear; once you scroll,
+  its glass background fades in and it eases to a shorter height, like the original site.
+  The wrap keeps the tall height so the page never shifts as the bar changes.
+*/
 .site-header-wrap {
   position: sticky;
   top: 0;
   z-index: 20;
-  padding: 24px 48px 0;
+  height: 96px;
   pointer-events: none;
-  transition: top 0.35s ease, padding-left 0.35s ease, padding-right 0.35s ease;
 }
 
 .site-header-wrap > * {
   pointer-events: auto;
 }
 
-.site-header-wrap[data-attached="true"] {
-  top: -24px;
-  padding-left: 0;
-  padding-right: 0;
-}
-
 .site-header {
-  max-width: 1344px;
-  height: 64px;
-  margin: 0 auto;
-  padding: 0 12px 0 28px;
-  border: 1px solid transparent;
-  border-radius: 20px;
+  height: 96px;
+  padding: 0 calc(max(48px, (100% - 1344px) / 2) + 12px) 0 calc(max(48px, (100% - 1344px) / 2) + 28px);
+  border: 0 solid transparent;
+  border-bottom-width: 1px;
+  backdrop-filter: blur(0) saturate(100%);
+  -webkit-backdrop-filter: blur(0) saturate(100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--theme-nav-ink);
-  transition: border-radius 0.35s ease, max-width 0.35s ease, background 0.35s ease, border-color 0.35s ease,
-    color 0.35s ease;
+  transition: height 0.45s ease, background 0.45s ease, border-color 0.45s ease, color 0.45s ease,
+    backdrop-filter 0.45s ease, -webkit-backdrop-filter 0.45s ease;
 }
 
 /* Attached: a purple glass bar with light text, dense enough that content scrolling underneath stays out of the way. */
 .site-header-wrap[data-attached="true"] .site-header {
-  max-width: 100%;
-  border-radius: 0;
-  border-width: 0 0 1px;
+  height: 64px;
 }
 
 .site-header-wrap[data-attached="true"] .site-header,
@@ -358,6 +354,7 @@
 }
 
 .site-header-wrap[data-attached="true"]::after {
+  top: 64px;
   opacity: 1;
 }
 
@@ -943,6 +940,16 @@ textarea.field {
   resize: vertical;
 }
 
+/* Until every required field is filled, Send message looks disabled but stays clickable so the browser can point to what's missing. */
+.site .contact-form:invalid .glow-ring,
+.site .contact-form:invalid .glow-ring:hover {
+  --ring-accent: #6752aa;
+  --ring-glow: 0;
+  opacity: 0.55;
+  cursor: not-allowed;
+  animation-play-state: paused;
+}
+
 .form-footer {
   isolation: isolate;
   display: flex;
@@ -1524,11 +1531,20 @@ textarea.field {
 
 /* -- Tablet (under 1024px) ----------------------------------------------------------------------- */
 
+@media (max-width: 1218px) {
+  .hero-cards {
+    display: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .site-header-wrap,
   .site-header-wrap[data-attached="true"] {
-    top: 0;
-    padding: 0;
+    height: auto;
+  }
+
+  .site-header-wrap[data-attached="true"]::after {
+    top: 100%;
   }
 
   .site-header,
