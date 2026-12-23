@@ -141,7 +141,28 @@
 .site .pill-glass:focus-visible {
   color: inherit;
   border-color: transparent;
-  box-shadow: var(--card-lift-shadow);
+  box-shadow: -6px 0 16px rgba(143, 112, 211, 0.45), 6px 0 16px rgba(155, 243, 251, 0.4), 0 0 10px rgba(249, 198, 250, 0.4);
+}
+
+/* Glass buttons get a still 2px edge in the same colors as the See my work ring. */
+.pill-glass::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #8f70d3, #f9c6fa, #9bf3fb);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.pill-glass:hover::before,
+.pill-glass:focus-visible::before {
+  opacity: 1;
 }
 
 /*
@@ -647,8 +668,7 @@
 
 .hero-card::before,
 .work-panel::before,
-.case-thumb::before,
-.pill-glass::before {
+.case-thumb::before {
   content: '';
   position: absolute;
   inset: -1px;
@@ -668,9 +688,7 @@
 .work-panel:hover::before,
 .work-panel:focus-visible::before,
 .case-thumb:hover::before,
-.case-thumb:focus-visible::before,
-.pill-glass:hover::before,
-.pill-glass:focus-visible::before {
+.case-thumb:focus-visible::before {
   opacity: 1;
 }
 
@@ -1411,6 +1429,39 @@ textarea.field {
   font: 300 24px/1.5 var(--font-barlow);
   letter-spacing: 0.04em;
   text-shadow: var(--theme-text-shadow);
+}
+
+.site .case-tools a {
+  position: relative;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  transition: text-decoration-color 0.3s ease;
+}
+
+.case-tools a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fffaf0, #f9c6fa, #9bf3fb);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.site .case-tools a:hover,
+.site .case-tools a:focus-visible {
+  color: var(--theme-text);
+  text-shadow: inherit;
+  text-decoration-color: transparent;
+}
+
+.case-tools a:hover::after,
+.case-tools a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .case-tools > li:not(:last-child)::after {
