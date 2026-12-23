@@ -386,22 +386,19 @@
   left: 0;
   right: 0;
   top: 100%;
-  height: 72px;
+  height: 36px;
   pointer-events: none;
   opacity: 0;
-  translate: 0 -12px;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--theme-header-bg) 45%, transparent), transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent);
-  mask-image: linear-gradient(to bottom, #000 25%, transparent);
-  transition: opacity 0.45s ease, translate 0.45s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  transition: opacity 0.35s ease;
 }
 
 .site-header-wrap[data-attached="true"]::after {
   top: 64px;
   opacity: 1;
-  translate: 0 0;
 }
 
 .site-logo {
