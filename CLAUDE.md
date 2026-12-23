@@ -33,3 +33,5 @@ Contact form needs `.env.local` (copy `.env.local.dist`): reCAPTCHA v2 key and E
 ## Conventions
 
 - ESLint errors on lines over 130 chars and on file extensions in imports.
+
+- CSS: write `-webkit-backdrop-filter` before `backdrop-filter`. The minifier keeps only the last of the pair, so the reverse order ships without the unprefixed property and Chrome draws no blur. Avoid zero-valued filters like `blur(0) saturate(100%)`; the minifier turns them into invalid `blur()saturate()`.
