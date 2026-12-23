@@ -200,42 +200,41 @@ const dark: Partial<ColorMode> = {
 
   // -- Defaults -----------------------------------------------------------------------------------
 
-  background: `rgb(${RGB.xiketic})`,
-  loadBackground: `rgb(${RGB.xiketic})`,
-  text: `rgb(${RGB.cultured})`,
+  background: '#0E1426',
+  loadBackground: '#0E1426',
+  text: '#EEF2FA',
 
   // -- Layered glass redesign --------------------------------------------------------------------
 
-  muted: `rgba(${RGB.cultured}, 0.78)`,
-  glass: `linear-gradient(70deg, rgba(${RGB.davysGrey}, 0.18), rgba(${RGB.davysGrey}, 0.38))`,
-  glassLine: 'rgba(160, 160, 180, 0.22)',
-  orb1: `rgba(${RGB.middleBlue}, 0.22)`,
-  orb2: `rgba(${RGB.fandango}, 0.28)`,
-  solid: `rgb(${RGB.cultured})`,
-  onSolid: `rgb(${RGB.darkPurple})`,
-  glassHover: `linear-gradient(70deg, rgba(${RGB.davysGrey}, 0.32), rgba(${RGB.davysGrey}, 0.5))`,
-  headerBg: `rgba(${RGB.darkSlateBlue}, 0.55)`,
-  headerInk: `rgb(${RGB.cultured})`,
-  navInk: `rgb(${RGB.cultured})`,
-  navOnInk: `rgb(${RGB.darkPurple})`,
-  cardInk: `rgba(${RGB.cultured}, 0.92)`,
-  lightboxVeil: 'rgba(19, 18, 42, 0.62)',
+  muted: 'rgba(238, 242, 250, 0.72)',
+  glass: 'linear-gradient(70deg, rgba(190, 200, 240, 0.08), rgba(200, 210, 250, 0.18))',
+  glassLine: 'rgba(200, 210, 240, 0.24)',
+  orb1: 'rgba(200, 215, 255, 0.16)',
+  orb2: 'rgba(155, 243, 251, 0.1)',
+  solid: '#EEF2FA',
+  onSolid: '#141C33',
+  glassHover: 'linear-gradient(70deg, rgba(190, 200, 240, 0.16), rgba(200, 210, 250, 0.28))',
+  headerBg: 'rgba(20, 28, 51, 0.62)',
+  headerInk: '#EEF2FA',
+  navInk: '#EEF2FA',
+  navOnInk: '#141C33',
+  cardInk: 'rgba(238, 242, 250, 0.92)',
+  lightboxVeil: 'linear-gradient(170deg, rgba(20, 28, 51, 0.72), rgba(10, 15, 28, 0.8))',
   iris: `linear-gradient(100deg, rgb(${RGB.cultured}) 10%, rgb(${RGB.orchid}) 40%,`
     + ` rgb(${RGB.orangeSunset}) 65%, rgb(${RGB.celeste}) 90%)`,
 
   // -- General -------------------------------------------------------------------------------
 
   backgroundMain:
-    `radial-gradient(circle at 4% 0%, rgba(${RGB.middleBlue}, 0.3), transparent 23%),`
-    + `radial-gradient(circle at 59% -16%, rgba(${RGB.royalPurple}, 0.5), transparent 21%),`
-    + `radial-gradient(circle at top right, rgba(${RGB.royalPurple}, 0.5), transparent 18%),`
-    + `radial-gradient(circle at 0% 40%, rgba(${RGB.orangeYellowCrayola}, 0.08), transparent 10%),`
-    + `radial-gradient(circle at 100% 87%, rgba(${RGB.orangeYellowCrayola}, 0.08), transparent 8%),`
-    + `radial-gradient(circle at -5% 85%, rgba(${RGB.darkSlateBlue}, 0.8), transparent 33%),`
-    + `radial-gradient(closest-corner at 65% 60%, rgba(${RGB.darkSlateBlue}, 0.8), transparent 85%),`
-    + `radial-gradient(closest-corner at 75% 75%, rgba(${RGB.fandango}, 0.3), transparent 46%)`,
+    // Moonlit glass: blue slate with a pale moon glow at the top right and a faint aqua glow low on the left.
+    'radial-gradient(circle at 75% -5%, rgba(200, 215, 255, 0.3), transparent 35%),'
+    + 'radial-gradient(circle at 5% 90%, rgba(155, 243, 251, 0.14), transparent 40%),'
+    + 'radial-gradient(circle at 50% 60%, rgba(103, 82, 170, 0.22), transparent 50%),'
+    + 'linear-gradient(170deg, #141C33, #0E1426 55%, #0A0F1C)',
 
-  backgroundMainMobile: `linear-gradient(217deg, rgba(${RGB.xiketic}, 2), rgba(${RGB.xiketic}, 0) 70.71%)`,
+  backgroundMainMobile:
+    'radial-gradient(circle at 80% -5%, rgba(200, 215, 255, 0.26), transparent 40%),'
+    + 'linear-gradient(170deg, #141C33, #0E1426 55%, #0A0F1C)',
 
   glassBg: `linear-gradient(70deg, rgba(${RGB.davysGrey}, 0.18), rgba(${RGB.davysGrey}, 0.35))`,
   glassBorder: '1rem solid rgba(120, 120, 120, 0.18)',
@@ -249,7 +248,7 @@ const dark: Partial<ColorMode> = {
 
   // textGradient: 'linear-gradient(45deg, #efefef 30%, #fff)',
   // textGradientBackup: `rgb(${RGB.royalPurple})`,
-  textShadow: `0.07em 0.08em 0.05em rgba(${RGB.spaceCadet}, 0.75)`,
+  textShadow: '0.07em 0.08em 0.05em rgba(5, 10, 25, 0.8)',
 
   ...SVG.LIGHT,
 

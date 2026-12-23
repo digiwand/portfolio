@@ -43,6 +43,27 @@
   outline-offset: 3px;
 }
 
+/* -- Dark theme (moonlit glass): rings and edges in wisteria, ice and aqua instead of purples and pink -- */
+
+[data-theme="dark"] .site .glow-ring {
+  --ring: conic-gradient(from var(--ring-angle), #8e9ecc, #c9d6ff, #e4ecff, var(--ring-accent), #8e9ecc);
+}
+
+[data-theme="dark"] .pill-glass::before {
+  background: linear-gradient(120deg, #8e9ecc, #c9d6ff, #9bf3fb);
+}
+
+[data-theme="dark"] .site .pill-glass:hover,
+[data-theme="dark"] .site .pill-glass:focus-visible {
+  box-shadow: -6px 0 16px rgba(142, 158, 204, 0.45), 6px 0 16px rgba(155, 243, 251, 0.35), 0 0 10px rgba(201, 214, 255, 0.35);
+}
+
+[data-theme="dark"] .hero-card::before,
+[data-theme="dark"] .work-panel::before,
+[data-theme="dark"] .case-thumb::before {
+  background: linear-gradient(120deg, rgba(238, 242, 250, 0.9), rgba(201, 214, 255, 0.85), rgba(155, 243, 251, 0.85));
+}
+
 /* -- Backdrop ------------------------------------------------------------------------------------ */
 
 .site-bg {
@@ -128,7 +149,7 @@
 /*
   Buttons come in three variants that share .pill:
   - .pill-solid.glow-ring: primary actions (See my work, Send message)
-  - .pill-glass: secondary actions (Get in touch, Next project, contact topics); same lift and edge as the cards
+  - .pill-glass: secondary actions (Get in touch, Next project, contact topics, Résumé); a still 2px edge on hover
   - .nav-outline: header controls
 */
 .pill-glass {
@@ -482,6 +503,19 @@
   padding: 0 16px;
   letter-spacing: 0.16em;
   font: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.resume-pill svg {
+  transition: transform 0.4s ease;
+}
+
+.resume-pill:hover svg,
+.resume-pill:focus-visible svg {
+  transform: translateY(3px);
 }
 
 .theme-toggle {
