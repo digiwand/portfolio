@@ -38,3 +38,11 @@ export function IconMenu() {
     </svg>
   );
 }
+
+export function IconClose() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" strokeWidth="1.6" {...strokeProps}>
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}

@@ -1,9 +1,11 @@
 import {
-  useCallback, useEffect, useLayoutEffect, useRef, useState,
+  type CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState,
 } from 'react';
 
 import SVGAriellaVu from 'components/svg/ariellavu';
-import { IconDownload, IconMenu, IconMoon, IconSun } from 'components/site/icons';
+import {
+  IconClose, IconDownload, IconMenu, IconMoon, IconSun,
+} from 'components/site/icons';
 import { useTheme } from 'theme/ThemeProvider';
 
 const RESUME_HREF = '/Resume-Ariella-Vu.pdf';
@@ -98,6 +100,15 @@ function Header({ sectionBase = '', staticActiveId }: Props) {
   const nextName = theme === 'dark' ? 'Light' : 'Dark';
   const closeMenu = () => setIsMenuOpen(false);
 
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isMenuOpen]);
+
   return (
     <div className="site-header-wrap" data-attached={String(isAttached)}>
       <header className="site-header">
@@ -147,20 +158,44 @@ function Header({ sectionBase = '', staticActiveId }: Props) {
             onClick={() => setIsMenuOpen((open) => !open)}
             aria-expanded={isMenuOpen}
             aria-controls="site-menu"
-            aria-label="Menu"
+            aria-label={isMenuOpen ? 'Close menu' : 'Menu'}
           >
-            <IconMenu />
+            {isMenuOpen ? <IconClose /> : <IconMenu />}
           </button>
         </nav>
       </header>
 
-      {isMenuOpen && (
-        <nav id="site-menu" aria-label="Menu" className="menu-sheet">
-          {SECTIONS.map((section) => (
-            <a key={section.id} href={`${sectionBase}#${section.id}`} onClick={closeMenu}>{section.label}</a>
-          ))}
+      {/*
+        One menu, two looks: a drop-down glass card for mouse and trackpad, and a bottom sheet for touch.
+        It stays mounted so it can animate in and out; `inert` keeps it out of reach while closed.
+      */}
+      <div className="menu-layer" data-open={String(isMenuOpen)} inert={!isMenuOpen}>
+        <button type="button" className="menu-scrim" aria-label="Close menu" tabIndex={-1} onClick={closeMenu} />
+        <nav id="site-menu" aria-label="Menu" className="menu-panel">
+          <span className="menu-grab" aria-hidden="true" />
+          <p className="menu-kicker">Jump to</p>
+          <ul className="menu-links">
+            {SECTIONS.map((section, index) => (
+              <li key={section.id} style={{ '--i': index } as CSSProperties}>
+                <a href={`${sectionBase}#${section.id}`} onClick={closeMenu}>
+                  {section.label}
+                  <span className="menu-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="menu-actions">
+            <a href={RESUME_HREF} download className="pill pill-solid">
+              <IconDownload />
+              Résumé
+            </a>
+            <button type="button" className="pill pill-glass glass" onClick={setNextTheme}>
+              {theme === 'dark' ? <IconSun /> : <IconMoon />}
+              {`${nextName} mode`}
+            </button>
+          </div>
         </nav>
-      )}
+      </div>
     </div>
   );
 }
