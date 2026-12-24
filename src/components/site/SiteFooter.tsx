@@ -12,7 +12,7 @@ function SiteFooter() {
       <span>
         {`© ${new Date().getFullYear()} Ariella Vu · `}
         <a className="text-link-underline" href="https://github.com/digiwand/portfolio" rel="noopener noreferrer" target="_blank">
-          Open Source
+          Open source
         </a>
       </span>
       <nav aria-label="Social">

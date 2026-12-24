@@ -46,7 +46,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     slug: 'metamask',
     name: 'MetaMask',
     years: '2022 to 2025',
-    summary: 'Prevented phishings attempts, moved the extension to Manifest V3, '
+    summary: 'Prevented phishing attempts, moved the extension to Manifest V3, '
       + 'and fixed a precision bug that lived for 7 years.',
     dates: 'Jan 2022 to Sept 2025',
     intro: 'Nearly four years as a core developer on the open-source wallet used by more than 30 million people '
@@ -97,7 +97,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       'A signature tide of color that drains like an hourglass',
       'An installable, offline-ready PWA built with Expo and React Native',
       'Alerts, haptics and screen keep-awake',
-      'Claude skills and AI workflow assisting the development'
+      'Built with Claude, using custom skills and an AI-assisted workflow',
     ],
     techKeys: ['REACT_NATIVE', 'EXPO', 'TYPESCRIPT', 'PWA'],
     images: [],
@@ -140,7 +140,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     slug: 'wayvia',
     name: 'Wayvia',
     years: '2015 to 2016',
-    summary: 'A MEAN-stack analytics app launched in 4.5 months, retail-site web crawlers, and 25+ Where-to-Buy widgets',
+    summary: 'A MEAN-stack analytics app launched in 4.5 months, retail-site web crawlers, and 25+ Where-to-Buy widgets.',
     dates: 'Feb 2015 to Jun 2016',
     intro: 'Analytics and Where-to-Buy tools for global consumer brands, from the login system to the web '
       + 'crawlers behind the data.',
@@ -151,7 +151,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     ],
     ledHeading: 'What I led',
     led: [
-      'A MEAN-stack analytics app with RESTful APIs and interactive graphs in 4.5 months',
+      'A MEAN-stack analytics app with RESTful APIs and interactive graphs, launched in 4.5 months',
       'The authentication system and login flow, with brute-force prevention',
       'Role-based access control with custom roles and granular read and write permissions',
       '25+ responsive, cross-browser Where-to-Buy widgets for brands including Samsung, Canon and Mars',

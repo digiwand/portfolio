@@ -8,7 +8,7 @@ import { useTheme } from 'theme/ThemeProvider';
 const SITE_URL = 'https://ariella.dev';
 const DEFAULT_TITLE = 'Ariella Vu · Software engineer';
 const DEFAULT_DESCRIPTION = 'Ariella Vu is a software engineer building secure, maintainable web apps, '
-  + 'most recently security work on MetaMask.';
+  + 'most recently on the MetaMask wallet.';
 
 interface Props {
   children: ReactNode;
