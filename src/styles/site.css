@@ -1761,9 +1761,12 @@ textarea.field {
     height: 24px;
   }
 
+  /* The intro fills the first screen on its own, starting a comfortable distance below the bar. */
   .hero {
-    padding: 32px 20px 0;
+    min-height: calc(100svh - 60px);
+    padding: clamp(56px, 14svh, 120px) 20px 40px;
     gap: 28px;
+    justify-content: flex-start;
   }
 
   .site .hero-title {
