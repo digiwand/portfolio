@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser';
 import { useRef, useState, type FormEvent } from 'react';
 import ReCAPTCHAWidget from 'react-google-recaptcha';
 
+import GlassSelect from 'components/site/GlassSelect';
 import SOCIAL from 'constants/social';
 
 const serviceID = process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID;
@@ -19,7 +20,9 @@ const TOPICS = [
 
 type TopicId = (typeof TOPICS)[number]['id'];
 
-const TIMELINES = ['In the next month', 'In 1 to 3 months', 'Just exploring'];
+const TIMELINES = ['In the next month', 'In 1 to 3 months', 'Just exploring'] as const;
+
+type Timeline = (typeof TIMELINES)[number];
 
 const ALT_LINKS = [
   { label: 'LinkedIn', href: SOCIAL.linkedin.url },
@@ -45,7 +48,7 @@ function ContactForm() {
   const [topic, setTopic] = useState<TopicId>('role');
   const [status, setStatus] = useState<Status>('idle');
   const [fields, setFields] = useState({
-    name: '', email: '', company: '', roleLink: '', timeline: TIMELINES[0], message: '',
+    name: '', email: '', company: '', roleLink: '', timeline: TIMELINES[0] as Timeline, message: '',
   });
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
@@ -165,10 +168,14 @@ function ContactForm() {
 
             {topic === 'project' && (
               <div>
-                <label className="field-label" htmlFor="contact-timeline">Timeline</label>
-                <select className="field" id="contact-timeline" value={fields.timeline} onChange={update('timeline')}>
-                  {TIMELINES.map((timeline) => <option key={timeline}>{timeline}</option>)}
-                </select>
+                <label className="field-label" id="contact-timeline-label" htmlFor="contact-timeline">Timeline</label>
+                <GlassSelect
+                  id="contact-timeline"
+                  labelId="contact-timeline-label"
+                  options={TIMELINES}
+                  value={fields.timeline}
+                  onChange={(timeline) => setFields((current) => ({ ...current, timeline }))}
+                />
               </div>
             )}
 

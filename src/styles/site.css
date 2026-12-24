@@ -375,7 +375,8 @@
 }
 
 .site-header-wrap[data-attached="true"] .site-header,
-.menu-panel {
+.menu-panel,
+.glass-select-list {
   background: var(--theme-header-bg);
   border-color: rgba(255, 255, 255, 0.18);
   color: var(--theme-header-ink);
@@ -664,7 +665,8 @@
 
 /* Hover keeps the light text and brightens the row, so it never blends into the purple glass. */
 .site .menu-links a:hover,
-.site .menu-links a:focus-visible {
+.site .menu-links a:focus-visible,
+.glass-select-option[data-active="true"] {
   color: inherit;
   background: rgba(255, 255, 255, 0.12);
 }
@@ -1208,12 +1210,97 @@
   color: var(--theme-muted);
 }
 
-.field option {
-  color: #13122a;
-}
-
 textarea.field {
   resize: vertical;
+}
+
+/*
+  GlassSelect: the trigger looks like any other field; the list is the same purple glass as the
+  small-width menu card (shared background rule above), with edge-to-edge rows and the same hover fill.
+*/
+.glass-select {
+  position: relative;
+}
+
+.glass-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.glass-select-trigger:hover,
+.glass-select[data-open="true"] .glass-select-trigger {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: var(--theme-glass-hover);
+}
+
+.glass-select-chevron {
+  display: inline-flex;
+  flex: none;
+  opacity: 0.8;
+  transition: rotate 0.3s ease;
+}
+
+.glass-select[data-open="true"] .glass-select-chevron {
+  rotate: 180deg;
+}
+
+.glass-select-list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: 1px solid;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(31, 22, 80, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s linear 0.25s;
+}
+
+.glass-select[data-open="true"] .glass-select-list {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.glass-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  font: 300 16px var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.glass-select-option:last-child {
+  border-bottom: 0;
+}
+
+.glass-select-option[aria-selected="true"] {
+  font-weight: 500;
+}
+
+.glass-select-check {
+  display: inline-flex;
 }
 
 /* Until every required field is filled, Send message looks disabled but stays clickable so the browser can point to what's missing. */
@@ -1834,7 +1921,9 @@ textarea.field {
   .hero-card .eyebrow,
   .glow-ring,
   .site-nav-underline,
-  .nav-outline {
+  .nav-outline,
+  .glass-select-list,
+  .glass-select-chevron {
     transition: none;
   }
 }
