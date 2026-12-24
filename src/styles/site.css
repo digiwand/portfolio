@@ -1783,6 +1783,11 @@ textarea.field {
   min-width: 0;
 }
 
+/* The right column of each section rises in on load, a beat after the intro, like the top of the page. */
+.case-section > :not(h2) {
+  animation: site-rise 1.2s ease-out 0.24s both;
+}
+
 .case-list {
   margin: 0;
   padding: 0;
@@ -1923,6 +1928,7 @@ textarea.field {
 @media (prefers-reduced-motion: reduce) {
   .drift,
   .rise,
+  .case-section > :not(h2),
   .iris-letter,
   .hero-card-slot,
   .glow-ring,
