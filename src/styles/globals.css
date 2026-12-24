@@ -133,3 +133,34 @@
     box-shadow: 0 0 0 1000px var(--theme-input-autofill) inset;
   }
 }
+
+/*
+  Page scrollbar, carried over from the original site: a thin, rounded thumb that turns mauve
+  (celeste in dark mode) on hover. Chrome ignores ::-webkit-scrollbar once scrollbar-color is set,
+  so the standard properties only apply where the WebKit pseudo-elements aren't supported (Firefox).
+*/
+html::-webkit-scrollbar {
+  width: 6px;
+}
+
+html::-webkit-scrollbar-track {
+  border-radius: 3px;
+  background-color: var(--theme-scroll-track);
+}
+
+html::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background-color: var(--theme-scroll-thumb);
+}
+
+html::-webkit-scrollbar-thumb:hover,
+html::-webkit-scrollbar-thumb:active {
+  background-color: var(--theme-scroll-thumb-hover);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-scroll-thumb) var(--theme-scroll-track);
+  }
+}
