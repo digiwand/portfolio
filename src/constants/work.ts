@@ -75,7 +75,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     techKeys: ['REACTJS', 'NODEJS', 'ETHEREUM', 'EIP', 'JEST', 'STORYBOOK', 'CHROME_EXT', 'SENTRY',
       'JAVASCRIPT', 'HTML5', 'CSS3', 'GIT'],
     images: [],
-    heroCard: { eyebrow: 'Work · 2022 to 2025', blurb: 'Protected wallet transactions for 30M+ people a month' },
+    heroCard: { eyebrow: 'Work · 2022 to 2025', blurb: 'Protected wallet for 30M+ people a month' },
   },
   {
     slug: 'tide-timers',
@@ -134,7 +134,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       { src: '/images/work/copper-contact.webp', alt: 'Contact page' },
       { src: '/images/work/copper-amp-email.webp', alt: 'AMP email with live CRM data' },
     ],
-    heroCard: { eyebrow: 'Work · 2016 to 2021', blurb: 'A/B tests, fast list views and a Google Workspace add-on' },
+    heroCard: { eyebrow: 'Work · 2016 to 2021', blurb: 'A/B tests, infinite scroll and extensions' },
   },
   {
     slug: 'wayvia',
