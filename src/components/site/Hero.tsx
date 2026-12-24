@@ -34,13 +34,13 @@ function Hero() {
             ))}
           </h1>
           <p className="hero-lede rise rise-3">
-            I&apos;m Ariella, a front-end engineer with eleven years on the web, most recently building secure
-            transaction confirmations at MetaMask. My latest project is
+            I&apos;m Ariella, a software engineer with eleven years building on the web, most recently developing
+            secure wallet transactions at MetaMask. My latest project is
             {' '}
             <a href="https://tide.ariella.dev" className="text-link-underline" rel="noopener noreferrer" target="_blank">
               Tide Timers
             </a>
-            , an installable timer app.
+            , a customizable timer app.
           </p>
           <div className="button-row rise rise-4">
             <a href="#work" className="pill pill-solid glow-ring">See my work</a>
