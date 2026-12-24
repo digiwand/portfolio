@@ -411,31 +411,6 @@ html:has(.site-scroll) body {
   backdrop-filter: blur(10px) saturate(150%);
 }
 
-/*
-  A soft blur band under the attached bar, so content fades out before it reaches the bar.
-  It hangs off the wrap, not the bar: the bar's own backdrop-filter would stop a child from blurring the page.
-*/
-.site-header-wrap::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 36px;
-  pointer-events: none;
-  opacity: 0;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  mask-image: linear-gradient(to bottom, #000, transparent);
-  transition: opacity 0.35s ease;
-}
-
-.site-header-wrap[data-attached="true"]::after {
-  top: 64px;
-  opacity: 1;
-}
-
 .site-logo {
   display: flex;
   align-items: center;
@@ -2032,10 +2007,6 @@ textarea.field {
     height: 60px;
   }
 
-  .site-header-wrap[data-attached="true"]::after {
-    top: 100%;
-  }
-
   .site-header,
   .site-header-wrap[data-attached="true"] .site-header {
     max-width: 100%;
@@ -2052,10 +2023,6 @@ textarea.field {
 
   .site-logo {
     color: inherit;
-  }
-
-  .site-header-wrap::after {
-    opacity: 1;
   }
 
   .site-header-wrap[data-attached="false"] .site-nav {
