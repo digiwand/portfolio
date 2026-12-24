@@ -633,6 +633,7 @@
 }
 
 .menu-links li {
+  padding: 4px 0;
   opacity: 0;
   translate: 0 6px;
   transition: opacity 0.3s ease, translate 0.3s ease;
@@ -648,8 +649,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 10px 12px;
   font: 400 20px var(--font-heading);
   text-decoration: none;
   color: inherit;
@@ -657,15 +657,16 @@
   transition: background 0.25s ease;
 }
 
+/* Straight dividers sit on the rows, and the hover fill is inset 4px from them on both sides. */
+.menu-links li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
 /* Hover keeps the light text and brightens the row, so it never blends into the purple glass. */
 .site .menu-links a:hover,
 .site .menu-links a:focus-visible {
   color: inherit;
   background: rgba(255, 255, 255, 0.12);
-}
-
-.menu-links li:last-child a {
-  border-bottom: 0;
 }
 
 .menu-arrow {
@@ -740,8 +741,10 @@
     font-size: 17px;
   }
 
-  .menu-links li:last-child a {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  .menu-links li,
+  .menu-links li + li {
+    padding: 0;
+    border-top: 0;
   }
 
   .site .menu-links a:hover,
@@ -784,57 +787,14 @@
 }
 
 /*
-  A one-time wave of color runs through the headline on load, letter by letter, left to right.
-  The four wave colors are variables so variants can swap them; ?wash=<name> previews one (theme-init.js).
+  A one-time wave of color runs through the headline on load, letter by letter, left to right:
+  pink, wisteria, mist blue, lavender.
 */
 .hero-title {
-  --wash-1: #ffdcff;
-  --wash-2: #fbe9b1;
-  --wash-3: #9bf3fb;
-  --wash-4: #c9b8ff;
-}
-
-[data-wash="lavender"] .hero-title {
-  --wash-1: #e4d4ff;
-  --wash-2: #c9b8ff;
-  --wash-3: #8f70d3;
-  --wash-4: #f9c6fa;
-}
-
-[data-wash="sunset"] .hero-title {
-  --wash-1: #ffdcff;
-  --wash-2: #f9c6fa;
-  --wash-3: #f6b48c;
-  --wash-4: #fbe9b1;
-}
-
-[data-wash="sunrise"] .hero-title {
-  --wash-1: #e4ecff;
-  --wash-2: #f9c6fa;
-  --wash-3: #8e9ecc;
-  --wash-4: #c9d6ff;
-}
-
-[data-wash="iris-2"] .hero-title {
-  --wash-1: #ffdcff;
-  --wash-2: #8e9ecc;
-  --wash-3: #9bf3fb;
-  --wash-4: #c9b8ff;
-}
-
-/* iris-2 with a soft mist blue in place of the bright aqua. */
-[data-wash="iris-3"] .hero-title {
   --wash-1: #ffdcff;
   --wash-2: #8e9ecc;
   --wash-3: #a9cbe8;
   --wash-4: #c9b8ff;
-}
-
-[data-wash="ocean"] .hero-title {
-  --wash-1: #e4ecff;
-  --wash-2: #9bf3fb;
-  --wash-3: #8e9ecc;
-  --wash-4: #c9d6ff;
 }
 
 @keyframes iris-wash {
