@@ -193,7 +193,7 @@ function ContactForm() {
                 Protected by reCAPTCHA. Google&apos;s
                 {' '}
                 <a className="text-link-underline" href="https://policies.google.com/privacy">Privacy Policy</a>
-                {' '}
+                <br />
                 and
                 {' '}
                 <a className="text-link-underline" href="https://policies.google.com/terms">Terms of Service</a>
