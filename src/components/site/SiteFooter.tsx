@@ -9,7 +9,12 @@ const FOOTER_LINKS = [
 function SiteFooter() {
   return (
     <footer className="site-footer">
-      <span>{`© ${new Date().getFullYear()} Ariella Vu`}</span>
+      <span>
+        {`© ${new Date().getFullYear()} Ariella Vu · `}
+        <a className="text-link-underline" href="https://github.com/digiwand/portfolio" rel="noopener noreferrer" target="_blank">
+          This site is open source
+        </a>
+      </span>
       <nav aria-label="Social">
         <ul className="dot-list">
           {FOOTER_LINKS.map((link) => (

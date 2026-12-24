@@ -10,7 +10,11 @@ function Hero() {
       <div className="hero-intro parallax parallax-intro">
         <div>
           <p className="hero-eyebrow rise">Software engineer</p>
-          <h1 id="hero-title" className="hero-title rise rise-2">Secure systems, performant solutions.</h1>
+          <h1 id="hero-title" className="hero-title rise rise-2">
+            <span className="hero-title-line">Secure systems,</span>
+            {' '}
+            <span className="hero-title-line">performant solutions.</span>
+          </h1>
           <p className="hero-lede rise rise-3">
             I&apos;m Ariella. Eleven years building for the web, most recently secure transaction confirmations
             at MetaMask. Check out my latest project,
