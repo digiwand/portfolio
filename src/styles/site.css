@@ -1168,6 +1168,29 @@
   color: var(--theme-on-solid);
 }
 
+/*
+  The form's glass blur lives on ::before instead of the form itself. In Chrome an element with a
+  backdrop-filter stops its descendants' backdrop-filters from blurring anything, which would leave
+  the Timeline dropdown's list unblurred over the fields behind it.
+*/
+.contact-form.glass {
+  position: relative;
+  isolation: isolate;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.contact-form.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  pointer-events: none;
+}
+
 .contact-form {
   padding: 36px 40px;
   border-radius: 28px;
@@ -1251,6 +1274,9 @@ textarea.field {
 
 .glass-select-list {
   position: absolute;
+  /* Heavier than the shared menu blur, so the fields directly behind the list read as soft shapes. */
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
   z-index: 5;
   top: calc(100% + 8px);
   left: 0;
