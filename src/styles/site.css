@@ -767,17 +767,48 @@
   display: block;
 }
 
-/* A one-time iridescent wave runs through the headline on load, letter by letter, left to right. */
+/*
+  A one-time wave of color runs through the headline on load, letter by letter, left to right.
+  The four wave colors are variables so variants can swap them; ?wash=<name> previews one (theme-init.js).
+*/
+.hero-title {
+  --wash-1: #ffdcff;
+  --wash-2: #fbe9b1;
+  --wash-3: #9bf3fb;
+  --wash-4: #c9b8ff;
+}
+
+[data-wash="lavender"] .hero-title {
+  --wash-1: #e4d4ff;
+  --wash-2: #c9b8ff;
+  --wash-3: #8f70d3;
+  --wash-4: #f9c6fa;
+}
+
+[data-wash="sunset"] .hero-title {
+  --wash-1: #ffdcff;
+  --wash-2: #f9c6fa;
+  --wash-3: #f6b48c;
+  --wash-4: #fbe9b1;
+}
+
+[data-wash="ocean"] .hero-title {
+  --wash-1: #e4ecff;
+  --wash-2: #9bf3fb;
+  --wash-3: #8e9ecc;
+  --wash-4: #c9d6ff;
+}
+
 @keyframes iris-wash {
   0%, 100% { color: var(--theme-text); }
-  20% { color: #ffdcff; }
-  45% { color: #fbe9b1; }
-  65% { color: #9bf3fb; }
-  82% { color: #c9b8ff; }
+  20% { color: var(--wash-1); }
+  45% { color: var(--wash-2); }
+  65% { color: var(--wash-3); }
+  82% { color: var(--wash-4); }
 }
 
 .iris-letter {
-  animation: iris-wash 1.1s ease-in-out calc(0.45s + var(--n) * 0.035s);
+  animation: iris-wash 1.5s ease-in-out calc(0.45s + var(--n) * 0.048s);
 }
 
 .hero-eyebrow {
