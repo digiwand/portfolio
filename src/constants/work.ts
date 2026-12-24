@@ -10,6 +10,14 @@ export type WorkFact = {
   value: string;
 };
 
+/** A highlight line: plain text, or text that ends in a link to supporting evidence. */
+export type WorkHighlight = string | { text: string; link: { label: string; href: string } };
+
+/** The plain text of a highlight, used as its list key. */
+export function highlightText(item: WorkHighlight): string {
+  return typeof item === 'string' ? item : `${item.text} ${item.link.label}`;
+}
+
 export type WorkProject = {
   slug: string;
   name: string;
@@ -23,7 +31,7 @@ export type WorkProject = {
   intro: string;
   facts: WorkFact[];
   ledHeading: string;
-  led: string[];
+  led: WorkHighlight[];
   techKeys: readonly TechKey[];
   images: WorkImage[];
   site?: { href: string; label: string };
@@ -38,24 +46,31 @@ export const WORK_PROJECTS: WorkProject[] = [
     slug: 'metamask',
     name: 'MetaMask',
     years: '2022 to 2025',
-    summary: 'Prevented phishing attempts, redesigned how people approve transactions, '
+    summary: 'Redesigned how people approve transactions, moved the extension to Manifest V3, '
       + 'and fixed a precision bug that lived for 7 years.',
     dates: 'Jan 2022 to Sept 2025',
     intro: 'Nearly four years as a core developer on the open-source wallet used by more than 30 million people '
-      + 'a month, owning security and architecture work across the extension and mobile app.',
+      + 'a month, working across confirmations, architecture and security in the extension and mobile app.',
     facts: [
       { label: 'Role', value: 'Senior Software Engineer II' },
       { label: 'Focus', value: 'Full stack' },
       { label: 'Length', value: '3 years, 8 months' },
     ],
-    ledHeading: 'What I led',
+    ledHeading: 'What I did',
     led: [
-      'Security liaison for investigations into XSS, cross-domain phishing, Unicode-based data obfuscation '
-        + 'and JavaScript supply-chain vulnerabilities',
-      'Safeguards that protect users from unauthorized transfers',
-      'A fix for a 7-year-old precision bug that affected financial accuracy',
-      'Contributions to Ethereum Improvement Proposals',
-      'Workshops, and mentoring at hackathons',
+      'Redesigned transaction confirmations, built their shared components, and unified behavior '
+        + 'across 30 confirmation types',
+      "Rearchitected the extension's Node.js multiplex streams for the Manifest V3 migration",
+      {
+        text: 'Built safeguards that protect users from unauthorized transfers, part of the work',
+        link: {
+          label: 'credited with helping end the Inferno Drainer group',
+          href: 'https://blockaid.io/blog/putting-inferno-drainer-group-out-of-business',
+        },
+      },
+      'Served as security liaison on investigations into Ethereum smart contracts and how the UI displays them',
+      'Fixed a 7-year-old precision bug that affected financial accuracy',
+      'Led workshops and mentored at hackathons',
     ],
     techKeys: ['REACTJS', 'NODEJS', 'ETHEREUM', 'EIP', 'JEST', 'STORYBOOK', 'CHROME_EXT', 'SENTRY',
       'JAVASCRIPT', 'HTML5', 'CSS3', 'GIT'],

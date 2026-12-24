@@ -4,7 +4,23 @@ import {
 } from 'react';
 
 import TECH from 'constants/tech';
-import { getNextProject, type WorkProject } from 'constants/work';
+import {
+  getNextProject, highlightText, type WorkHighlight, type WorkProject,
+} from 'constants/work';
+
+/** A highlight line, with its evidence link when it has one. */
+function Highlight({ item }: { item: WorkHighlight }) {
+  if (typeof item === 'string') return item;
+  return (
+    <>
+      {item.text}
+      {' '}
+      <a className="text-link-underline" href={item.link.href} rel="noopener noreferrer" target="_blank">
+        {item.link.label}
+      </a>
+    </>
+  );
+}
 
 function ArrowButton({ direction, onClick }: { direction: 'prev' | 'next'; onClick: () => void }) {
   return (
@@ -112,7 +128,7 @@ function CaseStudy({ project }: Props) {
       <section className="case-section reveal" aria-labelledby="case-led">
         <h2 id="case-led">{project.ledHeading}</h2>
         <ul className="case-list">
-          {project.led.map((item) => <li key={item}>{item}</li>)}
+          {project.led.map((item) => <li key={highlightText(item)}><Highlight item={item} /></li>)}
         </ul>
       </section>
 
