@@ -35,7 +35,7 @@ function Hero() {
           </h1>
           <p className="hero-lede rise rise-3">
             I&apos;m Ariella, a software engineer with eleven years building on the web, most recently developing
-            secure wallet transactions at MetaMask. My latest project is
+            secure wallet transaction flows at MetaMask. My latest project is
             {' '}
             <a href="https://tide.ariella.dev" className="text-link-underline" rel="noopener noreferrer" target="_blank">
               Tide Timers
