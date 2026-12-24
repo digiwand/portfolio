@@ -644,15 +644,24 @@
   transition-delay: calc(0.08s + var(--i) * 0.04s);
 }
 
-.menu-links a {
+.site .menu-links a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 4px;
+  padding: 14px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   font: 400 20px var(--font-heading);
   text-decoration: none;
   color: inherit;
+  border-radius: 12px;
+  transition: background 0.25s ease;
+}
+
+/* Hover keeps the light text and brightens the row, so it never blends into the purple glass. */
+.site .menu-links a:hover,
+.site .menu-links a:focus-visible {
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .menu-links li:last-child a {
@@ -673,6 +682,7 @@
   display: flex;
   gap: 10px;
   margin-top: 16px;
+  isolation: isolate;
 }
 
 .menu-actions .pill {
@@ -720,7 +730,7 @@
     gap: 10px;
   }
 
-  .menu-links a {
+  .site .menu-links a {
     justify-content: center;
     height: 84px;
     padding: 0;
@@ -732,6 +742,12 @@
 
   .menu-links li:last-child a {
     border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .site .menu-links a:hover,
+  .site .menu-links a:focus-visible,
+  .site .menu-links a:active {
+    background: rgba(255, 255, 255, 0.24);
   }
 
   .menu-arrow {
@@ -790,6 +806,20 @@
   --wash-2: #f9c6fa;
   --wash-3: #f6b48c;
   --wash-4: #fbe9b1;
+}
+
+[data-wash="sunrise"] .hero-title {
+  --wash-1: #e4ecff;
+  --wash-2: #f9c6fa;
+  --wash-3: #8e9ecc;
+  --wash-4: #c9d6ff;
+}
+
+[data-wash="iris-2"] .hero-title {
+  --wash-1: #ffdcff;
+  --wash-2: #8e9ecc;
+  --wash-3: #9bf3fb;
+  --wash-4: #c9b8ff;
 }
 
 [data-wash="ocean"] .hero-title {
@@ -1942,7 +1972,10 @@ textarea.field {
   }
 
   .site-nav {
-    gap: 6px;
+    gap: 0;
+    max-width: 179px;
+    width: 50%;
+    justify-content: space-between;
   }
 
   .menu-button {
@@ -1960,7 +1993,7 @@ textarea.field {
   }
 
   .site-header {
-    padding: 0 12px 0 20px;
+    padding: 0 20px;
   }
 
   .site-logo svg {

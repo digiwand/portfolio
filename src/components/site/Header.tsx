@@ -185,7 +185,7 @@ function Header({ sectionBase = '', staticActiveId }: Props) {
             ))}
           </ul>
           <div className="menu-actions">
-            <a href={RESUME_HREF} download className="pill pill-solid">
+            <a href={RESUME_HREF} download className="pill pill-solid glow-ring">
               <IconDownload />
               Résumé
             </a>
