@@ -134,7 +134,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       { src: '/images/work/copper-contact.webp', alt: 'Contact page' },
       { src: '/images/work/copper-amp-email.webp', alt: 'AMP email with live CRM data' },
     ],
-    heroCard: { eyebrow: 'Work · 2016 to 2021', blurb: 'A/B tests, infinite scroll and extensions' },
+    heroCard: { eyebrow: 'Work · 2016 to 2021', blurb: 'A/B tests, live emails and a Workspace add-on' },
   },
   {
     slug: 'wayvia',
