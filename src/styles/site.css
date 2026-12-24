@@ -822,6 +822,14 @@
   --wash-4: #c9b8ff;
 }
 
+/* iris-2 with a soft mist blue in place of the bright aqua. */
+[data-wash="iris-3"] .hero-title {
+  --wash-1: #ffdcff;
+  --wash-2: #8e9ecc;
+  --wash-3: #a9cbe8;
+  --wash-4: #c9b8ff;
+}
+
 [data-wash="ocean"] .hero-title {
   --wash-1: #e4ecff;
   --wash-2: #9bf3fb;
