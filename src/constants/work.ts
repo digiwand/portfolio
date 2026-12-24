@@ -46,11 +46,11 @@ export const WORK_PROJECTS: WorkProject[] = [
     slug: 'metamask',
     name: 'MetaMask',
     years: '2022 to 2025',
-    summary: 'Redesigned how people approve transactions, moved the extension to Manifest V3, '
+    summary: 'Prevented phishings attempts, moved the extension to Manifest V3, '
       + 'and fixed a precision bug that lived for 7 years.',
     dates: 'Jan 2022 to Sept 2025',
     intro: 'Nearly four years as a core developer on the open-source wallet used by more than 30 million people '
-      + 'a month, working across confirmations, architecture and security in the extension and mobile app.',
+      + 'a month, working across confirmations and secure architecture in the extension and mobile app.',
     facts: [
       { label: 'Role', value: 'Senior Software Engineer II' },
       { label: 'Focus', value: 'Full stack' },
@@ -58,13 +58,13 @@ export const WORK_PROJECTS: WorkProject[] = [
     ],
     ledHeading: 'What I did',
     led: [
-      'Redesigned transaction confirmations, built their shared components, and unified behavior '
+      'Redesigned signature confirmations, built their shared components, and unified behavior '
         + 'across 30 confirmation types',
       "Rearchitected the extension's Node.js multiplex streams for the Manifest V3 migration",
       {
         text: 'Built safeguards that protect users from unauthorized transfers, part of the work',
         link: {
-          label: 'credited with helping end the Inferno Drainer group',
+          label: 'credited with helping end a scam-as-a-service organization',
           href: 'https://blockaid.io/blog/putting-inferno-drainer-group-out-of-business',
         },
       },
@@ -97,6 +97,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       'A signature tide of color that drains like an hourglass',
       'An installable, offline-ready PWA built with Expo and React Native',
       'Alerts, haptics and screen keep-awake',
+      'Claude skills and AI workflow assisting the development'
     ],
     techKeys: ['REACT_NATIVE', 'EXPO', 'TYPESCRIPT', 'PWA'],
     images: [],
@@ -124,7 +125,7 @@ export const WORK_PROJECTS: WorkProject[] = [
       'An in-app RingCentral VoIP calling service',
       'Refactoring and performance work, including infinite-scroll lists',
       'Accessible, responsive UI across the product',
-      'Hiring: interview questions written and 15+ interviews run, plus 8+ architecture proposals presented',
+      '8 architecture proposals presented and executed',
     ],
     techKeys: ['EMBERJS', 'AMP_EMAIL', 'GOOGLE_ADD_ON', 'CHROME_EXT', 'JAVASCRIPT', 'HTML5', 'CSS3', 'CHAI',
       'MOCHA', 'AB_TESTING', 'HEAP', 'PENDO', 'JIRA', 'GIT', 'MAC_OS', 'DOCUMENTATION'],
@@ -139,8 +140,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     slug: 'wayvia',
     name: 'Wayvia',
     years: '2015 to 2016',
-    summary: 'A MEAN-stack analytics app launched in 4.5 months, plus 25+ Where-to-Buy widgets for brands like '
-      + 'Samsung, Canon and Mars.',
+    summary: 'A MEAN-stack analytics app launched in 4.5 months, retail-site web crawlers, and 25+ Where-to-Buy widgets',
     dates: 'Feb 2015 to Jun 2016',
     intro: 'Analytics and Where-to-Buy tools for global consumer brands, from the login system to the web '
       + 'crawlers behind the data.',
@@ -151,8 +151,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     ],
     ledHeading: 'What I led',
     led: [
-      'A MEAN-stack analytics app with RESTful APIs and interactive graphs, launched with one other engineer '
-        + 'in 4.5 months',
+      'A MEAN-stack analytics app with RESTful APIs and interactive graphs in 4.5 months',
       'The authentication system and login flow, with brute-force prevention',
       'Role-based access control with custom roles and granular read and write permissions',
       '25+ responsive, cross-browser Where-to-Buy widgets for brands including Samsung, Canon and Mars',
