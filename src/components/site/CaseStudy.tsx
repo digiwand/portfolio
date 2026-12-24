@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback, useEffect, useRef, useState, type CSSProperties,
+} from 'react';
 
 import TECH from 'constants/tech';
 import { getNextProject, type WorkProject } from 'constants/work';
@@ -95,7 +97,7 @@ function CaseStudy({ project }: Props) {
           <h2 id="case-screens">Screens</h2>
           <ul className="case-thumbs">
             {images.map((image, index) => (
-              <li key={image.src}>
+              <li key={image.src} className="case-thumb-slot" style={{ '--i': index } as CSSProperties}>
                 <button type="button" className="case-thumb glass" onClick={() => open(index)}>
                   <img src={image.src} alt="" loading={index === 0 ? undefined : 'lazy'} />
                   <span className="case-thumb-caption">{image.alt}</span>

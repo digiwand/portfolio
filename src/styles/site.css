@@ -1784,8 +1784,23 @@ textarea.field {
 }
 
 /* The right column of each section rises in on load, a beat after the intro, like the top of the page. */
-.case-section > :not(h2) {
+.case-section > :not(h2, .case-thumbs) {
   animation: site-rise 1.2s ease-out 0.24s both;
+}
+
+/*
+  Screens fall in like dominoes: each thumbnail tips up from a slight lean, 110ms after the one before.
+  The slot animates, not the button, so the button's own hover lift still works.
+*/
+@keyframes domino-in {
+  from { opacity: 0; transform: translateY(18px) rotate(-3deg) scale(0.96); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+
+.case-thumb-slot {
+  transform-origin: bottom left;
+  animation: domino-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.3s + var(--i, 0) * 0.11s) both;
 }
 
 .case-list {
@@ -1928,7 +1943,8 @@ textarea.field {
 @media (prefers-reduced-motion: reduce) {
   .drift,
   .rise,
-  .case-section > :not(h2),
+  .case-section > :not(h2, .case-thumbs),
+  .case-thumb-slot,
   .iris-letter,
   .hero-card-slot,
   .glow-ring,
