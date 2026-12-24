@@ -135,43 +135,32 @@
 }
 
 /*
-  Page scrollbar, carried over from the original site: a thin, rounded thumb that turns mauve
-  (celeste in dark mode) on hover. Chrome ignores ::-webkit-scrollbar once scrollbar-color is set,
-  so the standard properties only apply where the WebKit pseudo-elements aren't supported (Firefox).
+  Page scrollbar, carried over from the original site: a thin, rounded glass thumb on a faint track
+  that shows the page through it, mauve (celeste in dark mode) on hover. It belongs to .site-scroll,
+  the page's scroll container. Chrome ignores ::-webkit-scrollbar once scrollbar-color is set, so the
+  standard properties only apply where the WebKit pseudo-elements aren't supported (Firefox).
 */
-/*
-  The page scrolls on html, so the browser paints the scrollbar's lane with html's background, not
-  with the fixed .site-bg layer. Once the loader is done (FadeInLayout flips data-loading), html takes
-  the page gradient too, so the faint track shows the page through it like the original glass bar.
-  During load html keeps the load color for the fade-in.
-*/
-html:has([data-loading="false"]) {
-  background-color: var(--theme-background);
-  background-image: var(--theme-background-main);
-  background-attachment: fixed;
-}
-
-html::-webkit-scrollbar {
+.site-scroll::-webkit-scrollbar {
   width: 6px;
 }
 
-html::-webkit-scrollbar-track {
+.site-scroll::-webkit-scrollbar-track {
   border-radius: 3px;
   background-color: var(--theme-scroll-track);
 }
 
-html::-webkit-scrollbar-thumb {
+.site-scroll::-webkit-scrollbar-thumb {
   border-radius: 3px;
   background-color: var(--theme-scroll-thumb);
 }
 
-html::-webkit-scrollbar-thumb:hover,
-html::-webkit-scrollbar-thumb:active {
+.site-scroll::-webkit-scrollbar-thumb:hover,
+.site-scroll::-webkit-scrollbar-thumb:active {
   background-color: var(--theme-scroll-thumb-hover);
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  html {
+  .site-scroll {
     scrollbar-width: thin;
     scrollbar-color: var(--theme-scroll-thumb) var(--theme-scroll-track);
   }

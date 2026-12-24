@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import Header from 'components/site/Header';
 import SiteFooter from 'components/site/SiteFooter';
+import { PAGE_SCROLL_ID } from 'lib/pageScroll';
 import { useTheme } from 'theme/ThemeProvider';
 
 const SITE_URL = 'https://ariella.dev';
@@ -58,8 +59,11 @@ function SiteLayout({
       <div className="site-orb site-orb-2 parallax parallax-orb-2" aria-hidden="true"><div className="drift" /></div>
 
       <Header sectionBase={sectionBase} staticActiveId={activeSection} />
-      {children}
-      <SiteFooter />
+      <div className="site-scroll" id={PAGE_SCROLL_ID}>
+        <div className="site-header-spacer" aria-hidden="true" />
+        {children}
+        <SiteFooter />
+      </div>
     </div>
   );
 }

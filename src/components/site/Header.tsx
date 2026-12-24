@@ -6,6 +6,7 @@ import SVGAriellaVu from 'components/svg/ariellavu';
 import {
   IconClose, IconDownload, IconMenu, IconMoon, IconSun,
 } from 'components/site/icons';
+import { getPageScroller } from 'lib/pageScroll';
 import { useTheme } from 'theme/ThemeProvider';
 
 const RESUME_HREF = '/Resume-Ariella-Vu.pdf';
@@ -70,12 +71,14 @@ function Header({ sectionBase = '', staticActiveId }: Props) {
   const markedIndex = hoverIndex >= 0 ? hoverIndex : activeIndex;
 
   useEffect(() => {
+    const scroller = getPageScroller();
+    if (!scroller) return undefined;
     const onScroll = () => setIsAttached((attached) => (
-      attached ? window.scrollY > DETACH_BEFORE_PX : window.scrollY > ATTACH_AFTER_PX
+      attached ? scroller.scrollTop > DETACH_BEFORE_PX : scroller.scrollTop > ATTACH_AFTER_PX
     ));
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    return () => scroller.removeEventListener('scroll', onScroll);
   }, []);
 
   const measure = useCallback(() => {

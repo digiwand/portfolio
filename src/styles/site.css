@@ -4,10 +4,22 @@
   Colors come from theme tokens (src/styles/theme/colors.ts) as --theme-* variables.
 */
 
+/*
+  The page scrolls inside .site-scroll, a fixed full-screen container, not the window. The navbar sits
+  outside it and above it, so the bar spans the full width and covers the top of the scrollbar, like the
+  original site. lib/pageScroll.ts finds the container for code that reacts to scrolling.
+  timeline-scope lets the fixed backdrop orbs, which sit outside the container, follow its scroll too.
+*/
+html:has(.site-scroll),
+html:has(.site-scroll) body {
+  overflow: hidden;
+}
+
 .site {
   position: relative;
   min-height: 100vh;
   overflow-x: clip;
+  timeline-scope: --page-scroll;
   color: var(--theme-text);
   font-family: var(--font-body);
   font-size: 16px;
@@ -340,9 +352,24 @@
   its glass background fades in and it eases to a shorter height, like the original site.
   The wrap keeps the tall height so the page never shifts as the bar changes.
 */
+.site-scroll {
+  position: fixed;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-timeline: --page-scroll block;
+}
+
+/* Holds the space the fixed navbar covers at the top of the page. */
+.site-header-spacer {
+  height: 96px;
+}
+
 .site-header-wrap {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   height: 96px;
   pointer-events: none;
@@ -1902,14 +1929,14 @@ textarea.field {
 /* -- Motion -------------------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  .site-scroll {
     scroll-behavior: smooth;
   }
 
   @supports (animation-timeline: scroll()) {
     .parallax {
       animation: linear both;
-      animation-timeline: scroll(root);
+      animation-timeline: --page-scroll;
       animation-range: 0 100vh;
     }
 
@@ -1999,6 +2026,10 @@ textarea.field {
   .site-header-wrap,
   .site-header-wrap[data-attached="true"] {
     height: auto;
+  }
+
+  .site-header-spacer {
+    height: 60px;
   }
 
   .site-header-wrap[data-attached="true"]::after {
