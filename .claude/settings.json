@@ -10,7 +10,8 @@
       "Bash(git log *)",
       "Bash(npm run lint)",
       "Bash(npm run lint *)",
-      "Bash(npm run build)"
+      "Bash(npm run build)",
+      "Bash(npm run typecheck)"
     ],
     "ask": [
       "Bash(git push)",
