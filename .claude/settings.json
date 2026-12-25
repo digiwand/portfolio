@@ -16,7 +16,6 @@
     "ask": [
       "Bash(git push)",
       "Bash(git push *)",
-      "Bash(git commit *)",
       "Bash(npm install)",
       "Bash(npm install *)",
       "Bash(npm i)",
