@@ -14,9 +14,14 @@ Portfolio site on Vercel. Next.js 16 **Pages Router**, Tailwind v4. The home pag
 npm run dev     # next dev
 npm run build   # next build (also type-checks)
 npm run lint    # eslint .
+npm test        # Vitest unit tests (tests/unit, jsdom)
+npm run test:e2e  # Playwright end-to-end tests (tests/e2e) against a production build
 ```
 
-There is no test suite. Verify changes with `npm run lint` and `npm run build`.
+Verify changes with `npm run lint`, `npm test` and `npm run build`. Run `npx playwright install chromium` once before the first `npm run test:e2e`; it builds the site and serves it on port 3100.
+
+- **Unit tests** (`tests/unit/*.test.tsx`) use Testing Library and import through the same aliases (set in `vitest.config.mts`). `ContactForm` reads its EmailJS keys when the module loads, so its tests stub the env and import a fresh copy; EmailJS and reCAPTCHA are mocked.
+- **End-to-end tests** (`tests/e2e/*.spec.ts`) run on a desktop and a phone viewport with reduced motion, and fail on any console error, which is how a CSP block shows up.
 
 Contact form needs `.env.local` (copy `.env.local.dist`): reCAPTCHA v2 key and EmailJS service/template/user IDs, all `NEXT_PUBLIC_*`.
 

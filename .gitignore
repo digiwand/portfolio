@@ -35,3 +35,9 @@ npm-debug.log*
 
 # Claude Code (machine-local)
 .claude/settings.local.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

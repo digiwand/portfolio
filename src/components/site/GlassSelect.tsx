@@ -114,7 +114,7 @@ function GlassSelect<T extends string>({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={listId}
-        aria-labelledby={`${labelId} ${id}`}
+        aria-labelledby={labelId}
         aria-activedescendant={isOpen ? optionId(listId, activeIndex) : undefined}
         onClick={() => (isOpen ? close() : open())}
         onKeyDown={handleKeyDown}
