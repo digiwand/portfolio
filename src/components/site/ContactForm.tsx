@@ -6,6 +6,7 @@ import ReCAPTCHAWidget from 'react-google-recaptcha';
 
 import GlassSelect from 'components/site/GlassSelect';
 import SOCIAL from 'constants/social';
+import withTimeout from 'lib/withTimeout';
 
 const serviceID = process.env.NEXT_PUBLIC_EMAIL_JS_SERVICE_ID;
 const templateID = process.env.NEXT_PUBLIC_EMAIL_JS_TEMPLATE_ID;
@@ -29,6 +30,9 @@ const ALT_LINKS = [
   { label: 'GitHub', href: SOCIAL.github.url },
   { label: 'Stack Overflow', href: SOCIAL.stackoverflow.url },
 ];
+
+// reCAPTCHA never calls back when its script is blocked, so give up eventually. Long enough to solve a challenge.
+const RECAPTCHA_TIMEOUT_MS = 60_000;
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -67,7 +71,8 @@ function ContactForm() {
       if (!serviceID || !templateID || !userID) {
         throw new Error('Email service is not configured.');
       }
-      const token = await recaptchaRef.current?.executeAsync();
+      const recaptcha = recaptchaRef.current;
+      const token = recaptcha && await withTimeout(recaptcha.executeAsync(), RECAPTCHA_TIMEOUT_MS);
       const response = await emailjs.send(serviceID, templateID, {
         sender_name: fields.name,
         sender_email: fields.email,
