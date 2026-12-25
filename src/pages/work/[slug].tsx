@@ -30,7 +30,7 @@ function WorkPage({ slug }: Props) {
       sectionBase="/"
       activeSection="work"
     >
-      <CaseStudy project={project} />
+      <CaseStudy key={project.slug} project={project} />
     </SiteLayout>
   );
 }
