@@ -1,0 +1,7 @@
+{
+  "agentCommands": [
+    "npm run typecheck"
+  ],
+  "check": "npm run lint && npm run typecheck",
+  "setup": "npm ci"
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Checks the commit subject. The rules are in commit-msg.mjs, beside this hook rather than in the tree being
+# committed, so a branch without them is still checked. digikit-adopt installs a copy of these hooks in
+# ~/.local/share/digikit/githooks. Run it once per clone.
+script="$(dirname "$0")/commit-msg.mjs"
+if [ ! -f "$script" ]; then
+  echo "commit-msg: $script not found" >&2
+  exit 1
+fi
+exec node "$script" "$1"
