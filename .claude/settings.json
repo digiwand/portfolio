@@ -27,6 +27,7 @@
       "Bash(npm install*)",
       "Bash(npm add*)",
       "Bash(npm uninstall*)",
+      "Edit(**/eslint.config.mjs)",
       "Edit(**/package.json)",
       "Edit(**/package-lock.json)",
       "Edit(**/eslint.config.js)",
