@@ -6,6 +6,7 @@ import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
  * resolution and can trigger circular config graphs with the React plugin stack.
  */
 const eslintConfig = [
+  { ignores: [".claude/worktrees/**"] },
   ...nextCoreWebVitals,
   {
     files: [
