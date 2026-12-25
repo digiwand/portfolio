@@ -1,0 +1,7 @@
+{
+  "agentCommands": [
+    "npx tsc --noEmit"
+  ],
+  "check": "npm run lint && npx tsc --noEmit",
+  "setup": "npm ci"
+}
