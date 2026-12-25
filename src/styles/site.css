@@ -2098,7 +2098,9 @@ textarea.field {
     padding: 0;
   }
 
-  .site-header {
+  /* The attached selector outranks a bare .site-header, so it has to be listed too. */
+  .site-header,
+  .site-header-wrap[data-attached="true"] .site-header {
     padding: 0 20px;
   }
 
