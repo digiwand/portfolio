@@ -26,7 +26,7 @@ type Underline = { left: number; width: number; visible: boolean };
 interface Props {
   /** Prefix for section links: '' on the home page, '/' on other pages. */
   sectionBase?: string;
-  /** Section to mark on pages without sections to watch, such as Work on a case study. */
+  /** Section to mark on pages without sections to watch, such as Work on a work page. */
   staticActiveId?: SectionId;
 }
 
