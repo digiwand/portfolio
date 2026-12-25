@@ -55,6 +55,11 @@ html:has(.site-scroll) body {
   outline-offset: 3px;
 }
 
+/* Sections focused after a same-page jump only mark where Tab continues from. */
+.site section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 /* -- Dark theme (moonlit glass): rings and edges in wisteria, ice and aqua instead of purples and pink -- */
 
 [data-theme="dark"] .site .glow-ring {
