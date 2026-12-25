@@ -365,6 +365,11 @@ html:has(.site-scroll) body {
   height: 96px;
 }
 
+/* The logo links to #top, which sits below the spacer; this makes that jump land at the very top. */
+#top {
+  scroll-margin-top: 96px;
+}
+
 .site-header-wrap {
   position: fixed;
   top: 0;
@@ -2005,6 +2010,10 @@ textarea.field {
 
   .site-header-spacer {
     height: 60px;
+  }
+
+  #top {
+    scroll-margin-top: 60px;
   }
 
   .site-header,
