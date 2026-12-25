@@ -1,5 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "GIT_CONFIG_GLOBAL": "/dev/null"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "permissions": {
     "allow": [
       "Bash(git status)",
@@ -12,35 +20,6 @@
       "Bash(npm run lint *)",
       "Bash(npm run build)",
       "Bash(npm run typecheck)"
-    ],
-    "ask": [
-      "Bash(npm install)",
-      "Bash(npm install *)",
-      "Bash(npm i)",
-      "Bash(npm i *)",
-      "Bash(npm ci)",
-      "Bash(npm add *)",
-      "Bash(npm update *)",
-      "Bash(npx *)",
-      "Bash(npm install*)",
-      "Bash(npm add*)",
-      "Bash(npm uninstall*)",
-      "Edit(**/eslint.config.mjs)",
-      "Edit(**/package.json)",
-      "Edit(**/package-lock.json)",
-      "Edit(**/eslint.config.js)",
-      "Edit(**/tsconfig*.json)",
-      "Edit(**/scripts/**)",
-      "Edit(**/.claude/settings.json)",
-      "Edit(**/.claude/hooks/**)",
-      "Edit(**/.claude/agents/**)",
-      "Edit(**/.claude/skills/**)",
-      "Edit(**/.githooks/**)",
-      "Edit(**/.github/**)",
-      "Edit(**/.claude/ai-kit.json)",
-      "Edit(**/vite.config.ts)",
-      "Edit(**/vitest.config.ts)",
-      "Edit(**/eslint.config.*)"
     ],
     "deny": [
       "Read(./.env)",
@@ -99,18 +78,42 @@
       "Bash(git fetch *--upl*)",
       "Bash(git push *--rec*)",
       "Bash(git push *--e*)"
+    ],
+    "ask": [
+      "Bash(npm install)",
+      "Bash(npm install *)",
+      "Bash(npm i)",
+      "Bash(npm i *)",
+      "Bash(npm ci)",
+      "Bash(npm add *)",
+      "Bash(npm update *)",
+      "Bash(npx *)",
+      "Bash(npm install*)",
+      "Bash(npm add*)",
+      "Bash(npm uninstall*)",
+      "Edit(**/eslint.config.mjs)",
+      "Edit(**/package.json)",
+      "Edit(**/package-lock.json)",
+      "Edit(**/eslint.config.js)",
+      "Edit(**/tsconfig*.json)",
+      "Edit(**/scripts/**)",
+      "Edit(**/.claude/settings.json)",
+      "Edit(**/.claude/hooks/**)",
+      "Edit(**/.claude/agents/**)",
+      "Edit(**/.claude/skills/**)",
+      "Edit(**/.githooks/**)",
+      "Edit(**/.github/**)",
+      "Edit(**/vite.config.ts)",
+      "Edit(**/vitest.config.ts)",
+      "Edit(**/eslint.config.*)",
+      "Edit(**/.claude/digikit.json)"
     ]
-  },
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  },
-  "env": {
-    "GIT_CONFIG_GLOBAL": "/dev/null"
   },
   "worktree": {
     "baseRef": "head"
+  },
+  "enabledPlugins": {
+    "digikit@digiwand-dotfiles": true
   },
   "extraKnownMarketplaces": {
     "digiwand-dotfiles": {
@@ -120,25 +123,22 @@
       }
     }
   },
-  "enabledPlugins": {
-    "ai-kit@digiwand-dotfiles": true
-  },
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
-    "excludedCommands": [
-      "git push *",
-      "git fetch *",
-      "gh pr *"
-    ],
     "filesystem": {
       "denyWrite": [
         "./.githooks",
         "./.github",
-        "~/.local/share/ai-kit",
-        "./.claude/ai-kit.json"
+        "~/.local/share/digikit",
+        "./.claude/digikit.json"
       ]
-    }
+    },
+    "excludedCommands": [
+      "git push *",
+      "git fetch *",
+      "gh pr *"
+    ]
   }
 }
