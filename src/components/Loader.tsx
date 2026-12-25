@@ -21,7 +21,7 @@ function Loader({ finishLoading }: Props) {
   }, [finishLoading]);
 
   return (
-    <div className="Loader fixed top-0 left-0 w-full h-full bg-[var(--theme-background)]" />
+    <div className="Loader fixed top-0 left-0 w-full h-full bg-[var(--theme-load-background)]" />
   );
 }
 
