@@ -78,6 +78,7 @@
       "Bash(git push *--e*)"
     ],
     "ask": [
+      "Bash(npm run lint -- *)",
       "Bash(npm install)",
       "Bash(npm install *)",
       "Bash(npm i)",
