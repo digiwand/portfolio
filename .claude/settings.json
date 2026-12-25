@@ -42,7 +42,8 @@
       "Edit(**/.github/**)",
       "Edit(**/.claude/ai-kit.json)",
       "Edit(**/vite.config.ts)",
-      "Edit(**/vitest.config.ts)"
+      "Edit(**/vitest.config.ts)",
+      "Edit(**/eslint.config.*)"
     ],
     "deny": [
       "Read(./.env)",
