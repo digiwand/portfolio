@@ -25,13 +25,14 @@ export type WorkProject = {
   years: string;
   /** One line for the Selected work panel. */
   summary: string;
-  /** Dates shown on the case-study page, e.g. "Jan 2022 to Sept 2025". */
+  /** Dates shown on the work page, e.g. "Jan 2022 to Sept 2025". */
   dates: string;
-  /** One or two sentences that open the case-study page. */
+  /** One or two sentences that open the work page. */
   intro: string;
   facts: WorkFact[];
-  ledHeading: string;
-  led: WorkHighlight[];
+  /** Heading for the highlights list, e.g. "What I did". */
+  highlightsHeading: string;
+  highlights: WorkHighlight[];
   techKeys: readonly TechKey[];
   images: WorkImage[];
   site?: { href: string; label: string };
@@ -56,8 +57,8 @@ export const WORK_PROJECTS: WorkProject[] = [
       { label: 'Focus', value: 'Full stack' },
       { label: 'Length', value: '3 years, 8 months' },
     ],
-    ledHeading: 'What I did',
-    led: [
+    highlightsHeading: 'What I did',
+    highlights: [
       'Redesigned signature confirmations, built their shared components, and unified behavior '
         + 'across 30 confirmation types',
       "Rearchitected the extension's Node.js multiplex streams for the Manifest V3 migration",
@@ -90,8 +91,8 @@ export const WORK_PROJECTS: WorkProject[] = [
       { label: 'Platform', value: 'Progressive Web App' },
       { label: 'Launched', value: 'Nov 2026' },
     ],
-    ledHeading: 'What I built',
-    led: [
+    highlightsHeading: 'What I built',
+    highlights: [
       'One shared engine behind six tools: a tabletop life counter, circuit workouts, Pomodoro focus sessions, '
         + 'turn tracking, quick timers and tallies',
       'A signature tide of color that drains like an hourglass',
@@ -117,8 +118,8 @@ export const WORK_PROJECTS: WorkProject[] = [
       { label: 'Focus', value: 'Front-end' },
       { label: 'Length', value: '4 years, 8 months' },
     ],
-    ledHeading: 'What I led',
-    led: [
+    highlightsHeading: 'What I led',
+    highlights: [
       'Client-side technical lead for an in-house A/B testing tool',
       'AMP emails that show live CRM data inside the inbox',
       'The Google Workspace beta add-on launch',
@@ -149,8 +150,8 @@ export const WORK_PROJECTS: WorkProject[] = [
       { label: 'Focus', value: 'Full stack' },
       { label: 'Length', value: '1 year, 4 months' },
     ],
-    ledHeading: 'What I led',
-    led: [
+    highlightsHeading: 'What I led',
+    highlights: [
       'A MEAN-stack analytics app with RESTful APIs and interactive graphs, launched in 4.5 months',
       'The authentication system and login flow, with brute-force prevention',
       'Role-based access control with custom roles and granular read and write permissions',

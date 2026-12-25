@@ -1,6 +1,6 @@
 import type { GetStaticPaths, GetStaticProps } from 'next';
 
-import CaseStudy from 'components/site/CaseStudy';
+import WorkDetail from 'components/site/WorkDetail';
 import SiteLayout from 'components/site/SiteLayout';
 import { WORK_PROJECTS, getProject } from 'constants/work';
 
@@ -30,7 +30,7 @@ function WorkPage({ slug }: Props) {
       sectionBase="/"
       activeSection="work"
     >
-      <CaseStudy project={project} />
+      <WorkDetail project={project} />
     </SiteLayout>
   );
 }
