@@ -84,7 +84,7 @@ const light = {
   // -- Defaults -----------------------------------------------------------------------------------
 
   background: `rgb(${RGB.bananaMania})`,
-  /** Shown for a moment while the page loads and during theme switches. Try others with ?load= (theme-init.js). */
+  /** Shown for a moment while the page loads and during theme switches. */
   loadBackground: '#8E9ECC',
   text: 'floralwhite',
 
