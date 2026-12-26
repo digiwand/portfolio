@@ -111,17 +111,6 @@
   "worktree": {
     "baseRef": "head"
   },
-  "enabledPlugins": {
-    "digikit@digiwand-dotfiles": true
-  },
-  "extraKnownMarketplaces": {
-    "digiwand-dotfiles": {
-      "source": {
-        "source": "github",
-        "repo": "digiwand/dotfiles"
-      }
-    }
-  },
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
