@@ -10,14 +10,12 @@
   },
   "permissions": {
     "allow": [
+      "Bash(git diff)",
+      "Bash(git fetch origin -- main)",
+      "Bash(git log)",
       "Bash(git status)",
       "Bash(git status *)",
-      "Bash(git diff)",
-      "Bash(git diff *)",
-      "Bash(git log)",
-      "Bash(git log *)",
       "Bash(npm run lint)",
-      "Bash(npm run lint *)",
       "Bash(npm run build)",
       "Bash(npm run typecheck)"
     ],
@@ -80,6 +78,7 @@
       "Bash(git push *--e*)"
     ],
     "ask": [
+      "Bash(npm run lint -- *)",
       "Bash(npm install)",
       "Bash(npm install *)",
       "Bash(npm i)",
