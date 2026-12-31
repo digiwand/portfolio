@@ -129,5 +129,16 @@
       "git fetch *",
       "gh pr *"
     ]
+  },
+  "extraKnownMarketplaces": {
+    "digiwand": {
+      "source": {
+        "source": "github",
+        "repo": "digiwand/digikit"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "digikit@digiwand": true
   }
 }
